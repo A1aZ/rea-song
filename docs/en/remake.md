@@ -1,4 +1,4 @@
-[REA-SONG](../../README.en.md)　/　[简体中文](../../skills/rea-song/references/remake.md) · [日本語](../ja/remake.md) · **English**
+[REA-SONG](../../README.en.md) · [繁體中文](../../README.zh-Hant.md)　/　[简体中文](../../skills/rea-song/references/remake.md) · [日本語](../ja/remake.md) · **English**
 
 # Recreate the arrangement with recorded instruments
 
@@ -31,27 +31,31 @@ Check the project and local sample libraries first. Possible sources include [VS
 
 Credit programmed parts as performances made with recorded samples. Reserve “live recording” for a performance recorded by musicians.
 
-## Render a part from local samples
+## Render a part from recorded samples
 
-A DAW, SFZ player or dedicated sampler works well. For a small arrangement, [perform.py](../../skills/rea-song/scripts/perform.py) renders one JSON score per instrument. Transcribe the music first. Replace the example paths, mappings, duration and notes with your own data. Sample paths are relative to `strings.json`.
+Start with the transcribed score and local samples. [perform.py](../../skills/rea-song/scripts/perform.py) renders one instrument at a time. The renderer measures the onset of each recording after transposition, aligns it to the written note and shapes the preceding note's decay. The tempo stays on the original timeline. In this example the first two notes use different recordings of the same pitch. Save it as `strings.json` and replace the two sample paths, mapping and notes with your own.
 
 ```json
 {
   "duration": 8,
+  "family": "strings",
+  "style": "auto",
   "max_shift": 4,
   "samples": [
     {"path": "samples/c4-1.wav", "root": 60, "art": "short", "velocity": 88, "trim": 0.01},
     {"path": "samples/c4-2.wav", "root": 60, "art": "short", "velocity": 88}
   ],
   "notes": [
-    {"at": 1, "length": 0.32, "note": 60, "art": "short", "velocity": 92},
-    {"at": 1.5, "length": 0.3, "note": 62, "art": "short", "velocity": 84}
+    {"at": 1, "length": 0.18, "note": 60, "art": "short", "velocity": 92, "voice": 1, "phrase": "A"},
+    {"at": 1.2, "length": 0.18, "note": 60, "art": "short", "velocity": 80, "voice": 1, "phrase": "A"},
+    {"at": 1.4, "length": 0.3, "note": 62, "art": "short", "velocity": 84, "voice": 1, "phrase": "A", "link": false}
   ]
 }
 ```
 
 ```bash
-uv run --quiet --no-project --python 3.12 --script scripts/perform.py "$WORK/strings.json" "$STEMS/strings.wav"
+uv run --quiet --no-project --python 3.12 --script scripts/perform.py "$WORK/strings.json" "$STEMS/strings.wav" \
+  --report "$WORK/strings-performance.json"
 ```
 
 | Field | Meaning |
@@ -62,6 +66,27 @@ uv run --quiet --no-project --python 3.12 --script scripts/perform.py "$WORK/str
 | `max_shift`, `gain_db` | Maximum transposition defaults to four semitones. For drums, use a separate articulation per sound and set the limit to 0. Adjust individual samples or notes with `gain_db`. |
 
 Output is a 44.1 kHz stereo floating-point WAV. Check the report for overall attenuation and samples that end before the written note. Use a longer recording or a dedicated sampler for extended sustains.
+
+### Timing, phrasing and releases
+
+The optional `style` defaults to `auto`. The renderer looks first for a genre hint such as `hip-hop` or `jazz` in `genre`. Otherwise, strings, woodwinds and brass use `symphonic` and the other families use `pop`. Override the JSON with `--style jazz`, for example.
+
+| Style | Maximum gap for automatic transitions | Base overlap | Phrase dynamics coefficient |
+| --- | ---: | ---: | ---: |
+| `symphonic` | 105 ms | 48 ms | 1.35 dB |
+| `pop` | 75 ms | 37 ms | 0.88 dB |
+| `rock` | 61 ms | 29 ms | 1.05 dB |
+| `jazz` | 88 ms | 43 ms | 1.48 dB |
+| `rap` | 51 ms | 32 ms | 0.75 dB |
+
+An automatic transition also requires a gap of at most 30% of the interval between note starts. Quick passages, repeated notes and plucked sounds use shorter overlaps to protect the next attack. Write any swing, syncopation or pickup in the note times.
+
+- Set the score's `family` to `generic` (default), `strings`, `woodwinds`, `brass`, `bass`, `keys`, `plucked` or `percussion`. Percussion hits ring out independently by default. For a hit or an unlinked melodic note, `release` limits the tail in seconds after its written length.
+- Use string or integer `voice` and `phrase` IDs on each note. Assign separate voices to overlapping lines and chord tones. Only notes in the same voice and phrase can link. The renderer skips ambiguous polyphony.
+- Use `"link": false` for a break after a note. `"link": true` relaxes the limit for a short gap while preserving rests, phrase boundaries and independent voices. Supply the appropriate recordings for specific articulations.
+- Choose **new paths** for the WAV and JSON report. Compare `score_frame` to the measured `attack_frame`. The actual render spans `start` to `end`. The zero-based `link_to` points to the next note in the original list. `repeat` marks a repeated pitch. Review `short` and `counts.tail_shortfall`, then listen for clear attacks and intact rests.
+
+A DAW or SFZ player also works. For custom mic or pitch processing, [performance.py](../../skills/rea-song/scripts/performance.py) exposes `render_events(events, loader, frames, style='auto', family='generic', genre='')`. Each event supplies `at`, `length`, `note` and optionally a linear `gain`. Select and transpose the sample in `loader(event)` and return 44.1 kHz floating-point mono or stereo audio with its sample name. The function returns a stereo mix and note report. Check peaks and bus gain before export.
 
 ## Verify the mix and deliver the project
 
@@ -93,4 +118,4 @@ uv run --quiet --no-project --python 3.12 --script scripts/compare.py \
   "$OLD_BACKING" "$NEW_BACKING" --at "$A" "$B" --length 5 --out "$WORK/comparison.wav"
 ```
 
-**Deliver** the full mix, aligned stems, editable score or MIDI, rebuildable project and source notes. Include a separate backing track for songs with vocals. Keep 24-bit WAV exports and optionally include a smaller listening copy. Follow the [stage guide](scene.md) to pass the new stereo mix and synchronized stems to `scene` and identify the mix used by **立体声** (stereo). If you include a video, explain that it follows a fixed path. Open the player to move freely.
+**Deliver** the full mix, aligned stems, editable score or MIDI, rebuildable project and source notes. Include a separate backing track for songs with vocals. Keep 24-bit WAV exports and optionally include a smaller listening copy. Follow the [stage guide](scene.md) to pass the new stereo mix and synchronized stems to `scene` and identify the mix used by stereo playback. If you include a video, explain that it follows a fixed path. Open the player to move freely.

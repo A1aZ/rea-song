@@ -2,6 +2,11 @@ import AppKit
 import CoreMotion
 import WebKit
 
+// Bundle preferences follow the language selected for this app in macOS.
+private func localized(_ key: String) -> String {
+    Bundle.main.localizedString(forKey: key, value: nil, table: nil)
+}
+
 private enum MotionState: String {
     case waiting, tracking, reconnecting, denied, unavailable, off
 }
@@ -164,15 +169,15 @@ private final class Player: NSObject, NSApplicationDelegate, WKNavigationDelegat
     private var rulesDirectory: URL?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        guard page != nil else { fail("缺少随应用打包的 index.html"); return }
-        NSApp.appearance = NSAppearance(named: .darkAqua)
+        guard page != nil else { fail(localized("error.missingPage")); return }
+        NSApp.appearance = NSAppearance(named: .aqua)
         if test {
             DispatchQueue.main.asyncAfter(deadline: .now() + 180) { [weak self] in self?.fail("Self-test timed out") }
         } else {
             let menu = NSMenu()
             let appMenu = NSMenu()
-            appMenu.addItem(withTitle: "关闭窗口", action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w")
-            appMenu.addItem(withTitle: "退出 REA-SONG", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+            appMenu.addItem(withTitle: localized("menu.close"), action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w")
+            appMenu.addItem(withTitle: localized("menu.quit"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
             let rootItem = NSMenuItem()
             rootItem.submenu = appMenu
             menu.addItem(rootItem)
@@ -195,7 +200,7 @@ private final class Player: NSObject, NSApplicationDelegate, WKNavigationDelegat
         """#
         WKContentRuleListStore(url: directory).compileContentRuleList(forIdentifier: "LocalOnly", encodedContentRuleList: rules) { [weak self] list, error in
             guard let self else { return }
-            guard let list else { self.fail(error?.localizedDescription ?? "无法启用离线模式"); return }
+            guard let list else { self.fail(error?.localizedDescription ?? localized("error.offline")); return }
             self.open(list)
         }
     }
@@ -208,6 +213,9 @@ private final class Player: NSObject, NSApplicationDelegate, WKNavigationDelegat
         config.mediaTypesRequiringUserActionForPlayback = test ? [] : .all
         config.userContentController.add(list)
         config.userContentController.add(self, name: "headphone")
+        if test {
+            config.userContentController.addUserScript(WKUserScript(source: "window.__reaNativeSelfTest=true", injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        }
         let view = WKWebView(frame: .zero, configuration: config)
         browser = view
         view.navigationDelegate = self
@@ -262,7 +270,8 @@ private final class Player: NSObject, NSApplicationDelegate, WKNavigationDelegat
             case .success(let text as String):
                 print(text)
                 self?.cleanup()
-                exit(0)
+                let report = try? JSONSerialization.jsonObject(with: Data(text.utf8)) as? [String: Any]
+                exit(report?["ok"] as? Bool == true ? 0 : 1)
             case .success: self?.fail("reaSmoke must resolve to a string")
             case .failure(let error): self?.fail(String(describing: error))
             }
@@ -277,7 +286,7 @@ private final class Player: NSObject, NSApplicationDelegate, WKNavigationDelegat
         fail(error.localizedDescription)
     }
 
-    func webViewWebContentProcessDidTerminate(_ webView: WKWebView) { fail("播放页面已停止运行，请重新打开应用。") }
+    func webViewWebContentProcessDidTerminate(_ webView: WKWebView) { fail(localized("error.terminated")) }
 
     private func fail(_ message: String) {
         cleanup()
@@ -288,6 +297,7 @@ private final class Player: NSObject, NSApplicationDelegate, WKNavigationDelegat
         let alert = NSAlert()
         alert.messageText = "REA-SONG"
         alert.informativeText = message
+        alert.addButton(withTitle: localized("alert.ok"))
         alert.runModal()
         NSApp.terminate(nil)
     }

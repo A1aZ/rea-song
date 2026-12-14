@@ -2,7 +2,7 @@
 # Usage: bash scripts/make.sh <input> <new-output-dir> <chamber|pop|layers|scene> [render.py options]
 set -euo pipefail
 if [ "$#" -lt 3 ]; then
-  echo "Usage: $0 <input> <new-output-dir> <chamber|pop|layers|scene> [--scene FILE] [--title T] [--subtitle S] [--mac]" >&2
+  echo "Usage: $0 <input> <new-output-dir> <chamber|pop|layers|scene> [--scene FILE] [--title T] [--subtitle S] [--theme studio|lake] [--lang zh-Hans|zh-Hant|en|ja] [--mac]" >&2
   exit 64
 fi
 audio="$1"; dest="$2"; profile="$3"

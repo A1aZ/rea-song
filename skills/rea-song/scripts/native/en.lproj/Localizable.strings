@@ -1,0 +1,6 @@
+"menu.close" = "Close Window";
+"menu.quit" = "Quit REA-SONG";
+"error.missingPage" = "The app is missing its player page (index.html).";
+"error.offline" = "Unable to enable offline mode.";
+"error.terminated" = "The player stopped responding. Reopen the app to continue.";
+"alert.ok" = "OK";

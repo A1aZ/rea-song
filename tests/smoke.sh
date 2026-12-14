@@ -41,8 +41,8 @@ for mode in modes:
     bundle = output / "REA-SONG.app"
     if bundle.is_dir():
         assert (bundle / "Contents/Resources/LICENSE").read_text(encoding="utf-8") == license_text
-    assert "window.reaSmoke" in page and "function createAcoustics" in page
-    assert all(k not in page for k in ["__SCENE__", "__AUDIO__", "/*__JS__*/", str(root)])
+    assert "window.reaSmoke" in page and ("function createAcoustics" in page or "function makeSpatial" in page)
+    assert all(k not in page for k in ["__SCENE__", "__AUDIO__", "__MP3__", "__STEMS__", "__LEVELS__", "/*__JS__*/", str(root)])
     if mode == "scene":
         assert scene["sections"] == [[0, "A"], [2, "B"]]
         assert [t["icon"] for t in scene["tracks"]] == ["nylon", "acoustic"]

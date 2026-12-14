@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="__LANG__">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>__TITLE__ · REA-SONG</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#2a2c3d;--soft:#78788c;--edge:#ffffffc9;--f:clamp(12px,1.03vw,17px)}
+body{margin:0;color:var(--ink);font:var(--f)/1.3 -apple-system,BlinkMacSystemFont,'Helvetica Neue','PingFang SC',sans-serif;background:#f1f1fa;-webkit-user-select:none;user-select:none}
+main{width:100%;height:100vh;height:100svh;min-height:490px;position:relative;isolation:isolate;overflow:hidden;
+background:radial-gradient(ellipse at 100% 14%,#ffeceac4,transparent 36%),radial-gradient(ellipse at 30% 16%,#fcfcff 2%, transparent 56%),radial-gradient(ellipse at 6% 84%,#d2d8fa93,transparent 54%),linear-gradient(164deg,#d3def5 0%,#efeffa 30%,#f7f7ff 54%,#e3e6f9 91%,#d2d9f3 100%)}
+#sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;filter:blur(5px);opacity:.76}
+button,a{-webkit-appearance:none;appearance:none;font:inherit;background:none;padding:0;border:none;cursor:pointer;color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{display:inline-flex;align-items:center;justify-content:center}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #3274e8;outline-offset:4px}
+button:active{transform:scale(.96)}
+header,nav,.brand,.transport,.range,.modes,.info,.levels button{display:flex;align-items:center}
+header{position:absolute;top:clamp(22px,3.7vh,50px);left:3.2%;right:3.2%;justify-content:space-between;z-index:4}
+.brand{gap:.58em;font:610 clamp(15px,1.52vw,31px)/1.2 'Helvetica Neue',Arial,sans-serif;letter-spacing:.016em}
+.brand svg{width:1.3em;height:1.3em}
+nav{gap:clamp(8px,.9vw,18px)}
+svg{display:block;overflow:visible}
+.glass{background:linear-gradient(140deg,#ffffff88,#e6e7fa44 48%,#ffffff7a);border:1px solid var(--edge);box-shadow:inset 0 1px 3px #fff7,inset 0 -1px 3px #b8bfd636,0 13px 24px -9px #6668973d,0 3px 7px -4px #4243622b;-webkit-backdrop-filter:blur(22px) saturate(1.32);backdrop-filter:blur(22px) saturate(1.32);border-radius:100px}
+.round{width:clamp(38px,3.58vw,62px);aspect-ratio:1;border-radius:50%}
+.round svg{width:49%;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.round:hover,.round[aria-expanded=true]{background:#ffffffde}
+hgroup{pointer-events:none;position:absolute;top:clamp(66px,10.4vh,140px);left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap;margin:0}
+h1{font-size:clamp(32px,min(4.15vw,7.15vh),82px);font-weight:500;letter-spacing:.07em;text-indent:.07em;line-height:1.18;margin:0}
+hgroup p{margin:1.38vh 0 0;font-size:clamp(15px,min(1.55vw,2.85vh),32px);letter-spacing:.047em;font-weight:400;color:#727482}
+#art{width:100%;height:100%;display:block;touch-action:pan-y;outline:none}
+footer{position:absolute;bottom:max(3.6vh,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(45vw,82vh,850px);min-width:min(450px,90%);height:clamp(91px,14.6vh,158px);display:flex;align-items:center;flex-direction:column;justify-content:center;padding:.52vh 0 1vh;gap:.84vh;z-index:2}
+footer.glass{background:linear-gradient(170deg,#ffffff7a 5%,#dce1f340,#f4f6ff89);box-shadow:0 19px 32px -10px #434e8642,inset 0 -2px 4px #aeb7e12b,inset 0 0 2px 1px #ffffffb5}
+.transport{flex:none;height:48%;gap:clamp(22px,3.1vw,68px)}
+.transport button{height:100%;aspect-ratio:1}
+.skip{color:#313951;min-width:36px;min-height:36px;border-radius:50%}
+.skip:hover{color:#202b53;background:#ccd3f077}
+.skip:active{color:#161e3e;background:#b9c2e488}
+.skip svg{width:69%;height:69%;fill:none}
+.skip path{stroke:currentColor;stroke-width:2.05;stroke-linecap:round;stroke-linejoin:round}
+.skip text{font:650 12.5px -apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif;fill:currentColor;letter-spacing:-.055em}
+
+#play{min-height:36px;min-width:36px;border-radius:50%;background:#303449;color:#fafbff;box-shadow:0 2px 7px #18265724}
+#play:hover{background:#454e70}#play:active{background:#20243b}
+#play svg{fill:currentColor;stroke:currentColor;width:46%;stroke-width:1.4;stroke-linejoin:round}
+.range{width:82%;gap:4%;color:#4a516b;font-size:clamp(13px,min(1.16vw,2.2vh),22px);line-height:1.5;font-variant-numeric:tabular-nums}
+.rail{position:relative;height:26px;flex:1;display:flex;align-items:center}
+.line{width:100%;height:4px;border-radius:3px;background:#82839b62;overflow:hidden}
+#progress{width:100%;background:#393c50;height:100%;transform-origin:left;transform:scaleX(0)}
+#handle{position:absolute;left:0;width:max(13px,1.02vw);aspect-ratio:1;border:1px solid #fff;border-radius:50%;background:linear-gradient(150deg,white,#ededf8);box-shadow:0 2px 7px #4847664a;transform:translateX(-50%);pointer-events:none}
+#seek{position:absolute;width:100%;margin:0;inset:0;opacity:0;cursor:pointer}
+.modes{position:absolute;bottom:5%;left:3.2%;gap:5px;padding:4px;border:1px solid #ffffffa8;border-radius:32px;background:#e4e5f44f;z-index:3}
+.modes button{border-radius:25px;padding:.68em 1.08em;gap:.52em;color:#63667a;font-size:max(12px,.92em);white-space:nowrap}
+.modes button[aria-pressed=true]{background:#ffffffe8;color:#232738;box-shadow:0 1px 8px #5450791c,0 2px 4px #38344b0a}
+.modes svg{width:1.15em;height:1.15em;stroke:currentColor;stroke-linecap:round;fill:none;stroke-width:1.9}
+#tip{position:absolute;transform:translate(-50%,-132%);border:1px solid #fffe;padding:.5em .95em;border-radius:30px;background:#ffffffde;white-space:nowrap;box-shadow:0 3px 18px #24265314;pointer-events:none;font-size:.94em}
+#panel{position:absolute;right:3%;top:calc(4vh + clamp(42px,4.1vw,66px));border-radius:22px;z-index:5;width:min(300px,94%);max-height:78%;overflow:auto;padding:15px 13px;background:#fafbffde}
+#panel h2{font-size:1em;margin:4px 8px 10px;font-weight:600}
+.levels button{width:100%;padding:7px 9px;gap:10px;border-radius:8px;justify-content:flex-start;text-align:left;font-size:.91em}
+.levels button:before{content:'';width:7px;height:7px;background:var(--t);border-radius:50%}
+.levels button:hover,.levels button[aria-pressed=true]{background:#b1b3dc3d}
+.levels i{height:3px;border-radius:5px;background:var(--t);margin-left:auto;width:32%;transform-origin:left}
+#panel p{margin:10px 8px 3px;font-size:12px;color:#6b7085}
+[hidden]{display:none!important}
+@media(max-width:900px){.modes button{padding:.66em .85em}.modes button svg{display:none}}
+@media(max-width:790px),(max-aspect-ratio:6/5){
+  .modes{left:50%;transform:translateX(-50%);bottom:2.6%}
+  footer{bottom:calc(3vh + 54px);height:clamp(82px,11vh,118px);width:min(89vw,515px)}
+  .modes button svg{display:block}hgroup{top:14%}
+  .brand{gap:6px}header{left:5%;right:5%;top:3%}
+  .range{font-size:13px}.line{height:3px}
+}
+@media(max-height:640px){hgroup{top:8.4%}h1{font-size:27px}hgroup p{font-size:14px;margin-top:.45vh}footer{height:78px}.modes{bottom:2%}}
+@media(max-height:640px) and (max-width:790px){hgroup{top:13.5%}footer{bottom:calc(2.6vh + 42px)}}
+__STYLE__</style>
+<main>
+<svg id="sky" aria-hidden="true" viewBox="0 0 1600 900" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="fog" x1=".04" y1=".1" x2=".92" y2=".8">
+    <stop stop-color="#b2c4ef" stop-opacity=".28"/><stop offset=".48" stop-color="#e5e6fa" stop-opacity=".54"/><stop offset="1" stop-color="#d5c9ec" stop-opacity=".12"/>
+  </linearGradient>
+  <linearGradient id="mist" x1="0" y1="0" x2=".82" y2=".46">
+    <stop stop-color="#ffffff" stop-opacity=".8"/><stop offset="1" stop-color="#ebecfd" stop-opacity=".04"/>
+  </linearGradient>
+ </defs>
+ <path d="M-15 142 C320 175 561 393 1021 310 S1445 190 1620 170V910H-15Z" fill="url(#fog)"/>
+ <path d="M-15 247 C530 304 580 489 1170 329 Q1400 264 1620 288V910H-15Z" fill="url(#mist)"/>
+ <path d="M-15 407 C423 159 658 465 1110 385 S1460 347 1620 395V910H-15Z" fill="url(#fog)" opacity=".52"/>
+ <path d="M-15 600 Q290 484 867 618 Q1392 683 1620 472V910H-15Z" fill="url(#mist)" opacity=".69"/>
+</svg>
+<header>
+<div class="brand"><svg viewBox="0 0 32 30" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round"><path d="M2 12v6M7.6 8v14M13.2 3v24M18.8 9v12M24.4 6v18M30 11v8"/></svg>REA-SONG</div>
+<nav>
+<button id="spatial" class="glass" title="点击取消载入" aria-pressed="true" aria-busy="true"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round"><path d="M3 16v-4a9 9 0 0 1 18 0v4"/><rect x="3" y="12" width="4" height="8.5" rx="1.8"/><rect x="17" y="12" width="4" height="8.5" rx="1.8"/><path d="M10 14v3m4-5v5"/></svg><span aria-live="polite">空间音频</span><i class="switchTrack" aria-hidden="true"></i></button>
+<button class="round glass" id="mute" title="静音" aria-label="静音" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path id="volumeWave" d="M16 8a5.8 5.8 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/><path id="slash" d="m16 9 6 6m0-6-6 6" hidden/></svg></button>
+<button class="round glass" id="controls" aria-label="混音与选段" aria-expanded="false" title="混音与选段"><svg viewBox="0 0 24 24"><path d="M2 7h10m5 0h5M2 17h4m5 0h11"/><circle cx="14.4" cy="7" r="2.4"/><circle cx="8.4" cy="17" r="2.4"/></svg></button>
+</nav></header>
+<hgroup><h1>__TITLE__</h1><p>__SUBTITLE__</p></hgroup>
+<canvas id="world" aria-label="三维乐器舞台。WASD 移动，Q 和 E 转向，T 和 F 升降，按 H 查看操作。" hidden></canvas>
+<div id="nameLayer" hidden></div>
+<canvas id="art" aria-label="声部动态视图"></canvas>
+<div id="tip" hidden><button id="quickSolo" type="button"><span id="quickName"></span><span id="quickAction">独奏</span></button></div>
+<div class="modes" aria-label="视觉样式">
+<button aria-pressed="false" id="flow" title="1 · 声部曲线"><svg viewBox="0 0 20 20"><path d="M1 10Q3 2 5 10T9 10T13 10T17 10"/></svg>声部曲线</button>
+<button aria-pressed="true" id="glyph" title="2 · 乐器舞台"><svg viewBox="0 0 20 20" stroke-linejoin="round"><path d="m1.8 6 8.2-4.6L18.2 6v8L10 18.6 1.8 14zM2 6l8 4.4L18 6m-8 4.4v8"/></svg><span>3D 舞台</span></button>
+</div>
+<div class="walkTools" id="walkTools">
+<button id="direct" class="glass" aria-pressed="false" aria-label="导演模式" title="导演模式"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="m10 9 5 3-5 3Z"/></svg><span>导演</span></button>
+<button id="tour" class="glass" aria-pressed="false" title="自动漫游"><svg viewBox="0 0 24 24"><path d="M5 18a3 3 0 1 1 0-6h12a3 3 0 1 0 0-6h-3"/><circle cx="7" cy="6" r="2"/><path d="m14 14 7 4-7 4z"/></svg><span>漫游</span></button>
+<button class="glass" id="reset" aria-label="重置方位" title="重置方位 R"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6"/><circle cx="12" cy="12" r="2.1"/></svg></button>
+<button class="glass" id="help" aria-label="操作提示" title="操作提示 H" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M8.5 8a3.5 3.5 0 1 1 5.5 3c-1.7 1-2 1.5-2 3M12 18v.12" stroke-width="2.2"/></svg></button>
+</div>
+<aside id="coach" class="glass" aria-label="操作提示">
+ <div class="coachHeader">
+  <button id="coachToggle" aria-controls="coachBody" aria-expanded="true" title="收起操作提示">
+   操作提示 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10 4-4 4 4"/></svg>
+  </button>
+  <button id="coachHelp" title="查看全部快捷键（H）" aria-label="查看全部快捷键"><kbd>H</kbd> 全部</button>
+ </div>
+ <div id="coachBody"><div id="gestures"></div><div id="shortcuts"></div></div>
+</aside>
+<aside id="panel" class="glass" hidden>
+<div class="pHead"><h2>声部</h2><button class="dismiss" aria-label="关闭面板">×</button></div>
+<div id="options"><button id="depth">切至平面</button><button id="names" aria-pressed="false">显示名称</button></div>
+<div id="levels" class="levels"></div>
+<p></p>
+</aside>
+<aside id="keysHelp" class="glass" hidden>
+<div class="pHead"><h2>舞台操作</h2><button class="dismiss" aria-label="关闭操作提示">×</button></div>
+<dl id="walkGuide">
+<div><dt>移动</dt><dd>W A S D　或方向键</dd></div>
+<div><dt>加速</dt><dd>按住 Shift</dd></div>
+<div><dt>左转 / 右转</dt><dd>Q / E</dd></div>
+<div><dt>上升 / 下降</dt><dd>T / F　或 PgUp / PgDn</dd></div>
+<div><dt>复位</dt><dd>R</dd></div>
+<div><dt>环顾 / 环绕</dt><dd>拖动 / Shift + 拖动</dd></div>
+<div><dt>前进 / 后退</dt><dd>滚轮或双指缩放</dd></div>
+<div><dt>走近 / 返回</dt><dd>点乐器 / 再点一次</dd></div>
+<div><dt>常驻名称</dt><dd>N 显示或隐藏</dd></div>
+<div><dt>点常驻名称</dt><dd>独奏或恢复合奏</dd></div>
+</dl><dl>
+<div><dt>独奏</dt><dd>长按声部，或悬停后点「独奏」</dd></div>
+<div><dt>恢复合奏</dt><dd>再长按同一声部，或点「恢复合奏」</dd></div>
+<div><dt>操作提示 / 关闭</dt><dd>H / Esc</dd></div>
+<div><dt>曲线 / 舞台</dt><dd>1 / 2</dd></div>
+<div><dt>快退 / 快进 10 秒</dt><dd>播放键两侧</dd></div>
+<div><dt>播放或暂停</dt><dd>空格</dd></div>
+</dl>
+<p>点右上角调节图标可选段。空间音频默认开启，戴耳机更容易听出乐器的方位。</p>
+<p id="walkHelpText">点舞台地面可走到该位置。空间音频开启时，听音位置跟随镜头。</p>
+</aside>
+<div id="placeInfo" hidden></div>
+<div id="status" role="status" hidden></div>
+<div id="soloBar" class="glass" hidden><span></span><button id="unsolo">恢复合奏</button></div>
+<footer class="glass">
+<div class="transport">
+ <button class="skip" id="back10" title="快退 10 秒" aria-label="快退 10 秒"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M15.7 5.6a11.9 11.9 0 1 1-9.95 5.35M15.7 5.6l4.1-4M15.7 5.6l4.1 4"/><text x="16" y="21.6" text-anchor="middle">10</text></svg></button>
+ <button id="play" title="播放" aria-label="播放"><svg viewBox="0 0 28 28"><path id="action" d="M6 3l18 11L6 25Z"/></svg></button>
+ <button class="skip" id="forward10" title="快进 10 秒" aria-label="快进 10 秒"><svg viewBox="0 0 32 32" aria-hidden="true"><path transform="translate(32 0) scale(-1 1)" d="M15.7 5.6a11.9 11.9 0 1 1-9.95 5.35M15.7 5.6l4.1-4M15.7 5.6l4.1 4"/><text x="16" y="21.6" text-anchor="middle">10</text></svg></button>
+</div>
+<div class="range"><time id="current">0:00</time><div class="rail"><div class="line"><div id="progress"></div></div><div id="handle"></div><input id="seek" aria-label="播放位置" type="range" step=".01" value="0" min="0" max="1"></div><time id="total">0:00</time></div>
+</footer>
+<audio preload="auto" id="audio" src="data:audio/mpeg;base64,__MP3__"></audio>
+</main>
+<script id="stems" type="application/json">__STEMS__</script>
+<script>__THREE__</script>
+<script>
+'use strict';
+(()=>{
+const audioInfo=__LEVELS__,sections=audioInfo.sections.map(s=>s[0]);
+const $=id=>document.getElementById(id),art=$('art'),ctx=art.getContext('2d'),music=$('audio'),parts=audioInfo.tracks;
+const tau=Math.PI*2,min=Math.min,max=Math.max,cap=(a,x,b)=>max(a,min(b,x)),mix=(a,b,t)=>a+(b-a)*t;
+let width,height,ratio,mobile,style=location.hash==='#flow'?1:0,focus=-1,over=-1,layout=[],frame=0;
+const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const clock=t=>Math.floor(t/60)+':'+('0'+Math.floor(t%60)).slice(-2);
+__DRAWING__
+__GEOMETRY__
+__SPATIAL__
+__PLAYER__
+if(!window.__reaNativeSelfTest)startDefaultSpatial();
+})();
+</script>
+</html>

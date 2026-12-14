@@ -1,0 +1,6 @@
+"menu.close" = "關閉視窗";
+"menu.quit" = "結束 REA-SONG";
+"error.missingPage" = "App 內缺少播放頁面 index.html。";
+"error.offline" = "無法啟用離線模式。";
+"error.terminated" = "播放頁面已停止運作，請重新開啟 App。";
+"alert.ok" = "好";

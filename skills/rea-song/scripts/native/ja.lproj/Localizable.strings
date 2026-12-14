@@ -1,0 +1,6 @@
+"menu.close" = "ウインドウを閉じる";
+"menu.quit" = "REA-SONG を終了";
+"error.missingPage" = "アプリ内に再生ページ（index.html）がありません。";
+"error.offline" = "オフラインモードを有効にできませんでした。";
+"error.terminated" = "再生ページが停止しました。アプリを開き直してください。";
+"alert.ok" = "OK";

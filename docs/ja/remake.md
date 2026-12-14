@@ -1,4 +1,4 @@
-[REA-SONG](../../README.ja.md)　/　[简体中文](../../skills/rea-song/references/remake.md) · **日本語** · [English](../en/remake.md)
+[REA-SONG](../../README.ja.md) · [繁體中文](../../README.zh-Hant.md)　/　[简体中文](../../skills/rea-song/references/remake.md) · **日本語** · [English](../en/remake.md)
 
 # 実際の楽器の音でアレンジを再現する
 
@@ -31,27 +31,31 @@
 
 録音済みのサンプルを使った演奏は「実録サンプルによる打ち込み」など、制作方法が伝わる表現で紹介します。「ライブ録音」は演奏者が実際に演奏して収録した場合に使います。
 
-## 手元のサンプルで 1 パートを書き出す
+## 録音サンプルで 1 パートを演奏する
 
-DAW や SFZ プレーヤー、専用サンプラーを使えます。小規模な編成なら、楽器ごとに JSON で譜面を作り、[perform.py](../../skills/rea-song/scripts/perform.py) で音声に変換できます。先に曲を聴き取って採譜し、以下の例のパス、音程の割り当て、長さ、音符を実際のデータに置き換えます。サンプルのパスは `strings.json` からの相対パスです。
+先に曲を聴き取って採譜し、ローカルのサンプルを用意します。[perform.py](../../skills/rea-song/scripts/perform.py) は 1 パートずつ音声に変換します。移調後のサンプルの立ち上がりを測り、各音の入りを譜面に合わせて直前の音の減衰を調整します。曲のテンポは変わりません。次の例では、最初の同音 2 回に異なる録音を使います。`strings.json` として保存し、録音の相対パス、音程の割り当て、長さ、音符を実際のデータに置き換えてください。
 
 ```json
 {
   "duration": 8,
+  "family": "strings",
+  "style": "auto",
   "max_shift": 4,
   "samples": [
     {"path": "samples/c4-1.wav", "root": 60, "art": "short", "velocity": 88, "trim": 0.01},
     {"path": "samples/c4-2.wav", "root": 60, "art": "short", "velocity": 88}
   ],
   "notes": [
-    {"at": 1, "length": 0.32, "note": 60, "art": "short", "velocity": 92},
-    {"at": 1.5, "length": 0.3, "note": 62, "art": "short", "velocity": 84}
+    {"at": 1, "length": 0.18, "note": 60, "art": "short", "velocity": 92, "voice": 1, "phrase": "A"},
+    {"at": 1.2, "length": 0.18, "note": 60, "art": "short", "velocity": 80, "voice": 1, "phrase": "A"},
+    {"at": 1.4, "length": 0.3, "note": 62, "art": "short", "velocity": 84, "voice": 1, "phrase": "A", "link": false}
   ]
 }
 ```
 
 ```bash
-uv run --quiet --no-project --python 3.12 --script scripts/perform.py "$WORK/strings.json" "$STEMS/strings.wav"
+uv run --quiet --no-project --python 3.12 --script scripts/perform.py "$WORK/strings.json" "$STEMS/strings.wav" \
+  --report "$WORK/strings-performance.json"
 ```
 
 | 項目 | 意味 |
@@ -62,6 +66,27 @@ uv run --quiet --no-project --python 3.12 --script scripts/perform.py "$WORK/str
 | `max_shift`、`gain_db` | 移調幅の上限は既定で 4 半音です。ドラムは音ごとに奏法名を分け、上限を 0 にすると元の音程を保てます。`gain_db` でサンプルや音符ごとの音量を調整できます。 |
 
 出力は 44.1 kHz、ステレオ、浮動小数点の WAV です。レポートで全体の減衰量と指定した音価より早く終わったサンプルの数を確認します。音を伸ばしきれないときは、長いサンプルか専用サンプラーを使います。
+
+### フレーズ、奏法、余韻
+
+`style` の初期値は `auto` です。まず `genre` に指定した `hip-hop` や `jazz` などのヒントを参照します。指定がなければ弦楽器、木管、金管には `symphonic`、それ以外には `pop` を使います。`--style jazz` のように指定すると JSON よりも優先されます。
+
+| スタイル | 自動でつなげる最大の間隔 | 基準の重なり | フレーズの強弱係数 |
+| --- | ---: | ---: | ---: |
+| `symphonic` | 105 ms | 48 ms | 1.35 dB |
+| `pop` | 75 ms | 37 ms | 0.88 dB |
+| `rock` | 61 ms | 29 ms | 1.05 dB |
+| `jazz` | 88 ms | 43 ms | 1.48 dB |
+| `rap` | 51 ms | 32 ms | 0.75 dB |
+
+自動で音をつなぐのは、空白が隣り合う音の開始時刻の差の 30% 以内の場合に限ります。速いフレーズ、同音の繰り返し、撥弦では、次の立ち上がりが埋もれないように重なりを短くします。スウィング、シンコペーション、弱起は譜面の発音時刻で指定してください。
+
+- 譜面の `family` は `generic`（初期値）、`strings`、`woodwinds`、`brass`、`bass`、`keys`、`plucked`、`percussion` から選びます。打楽器は次の音とつなげず、自然に減衰させます。打楽器や独立した旋律音の `release` は、譜面上の音価が終わってから余韻を残す秒数の上限です。
+- 各音に文字列または整数で `voice` と `phrase` を指定できます。和音の各音や重なる旋律には異なる `voice` を割り当てます。同じ声部とフレーズの中だけで音をつなぎます。声部の区別がつかない多声音楽では自動接続を避けます。
+- `"link": false` でその音の後を区切ります。`"link": true` で短い間隔の制限を緩めても、長い休符やフレーズの境界、独立した声部は保たれます。奏法に応じた録音を用意してください。
+- WAV とレポートには**新しいファイル名**を指定します。譜面上の `score_frame` と実測した `attack_frame` を比べます。`start` と `end` は実際に音を書き込む範囲です。`link_to` は接続先を元の音符リストの 0 始まりの番号で示し、`repeat` は同音の繰り返しを示します。`short` と `counts.tail_shortfall` を確認してから、再発音と休符が明瞭かを聴きます。
+
+DAW や SFZ プレーヤーも使えます。独自のマイク処理や移調が必要な場合は [performance.py](../../skills/rea-song/scripts/performance.py) の `render_events(events, loader, frames, style='auto', family='generic', genre='')` を呼び出せます。各イベントに `at`、`length`、`note`、必要なら線形ゲイン `gain` を指定します。`loader(event)` でサンプルを選択、移調し、44.1 kHz のモノラルまたはステレオの浮動小数点配列とサンプル名を返します。戻り値はステレオミックスと音符ごとのレポートです。出力前にピークとバスのゲインを確認してください。
 
 ## 検証と書き出し
 
@@ -93,4 +118,4 @@ uv run --quiet --no-project --python 3.12 --script scripts/compare.py \
   "$OLD_BACKING" "$NEW_BACKING" --at "$A" "$B" --length 5 --out "$WORK/comparison.wav"
 ```
 
-**納品物をまとめる**　フルミックス、開始位置をそろえたステム、編集可能な譜面または MIDI、再構築できるプロジェクト、音源の出所をまとめます。歌のある曲では伴奏だけのファイルも添えます。保存用には 24 ビット WAV を用意し、必要なら試聴用の軽量版も添えます。[ステージの設定](scene.md)に沿って新しいステレオミックスと同期したステムを `scene` に渡し、「立体声」でどのミックスが再生されるかを明記します。動画を添える場合は、映像は決められた経路での試聴例であり、自由に移動するにはプレーヤーを開くことを伝えます。
+**納品物をまとめる**　フルミックス、開始位置をそろえたステム、編集可能な譜面または MIDI、再構築できるプロジェクト、音源の出所をまとめます。歌のある曲では伴奏だけのファイルも添えます。保存用には 24 ビット WAV を用意し、必要なら試聴用の軽量版も添えます。[ステージの設定](scene.md)に沿って新しいステレオミックスと同期したステムを `scene` に渡し、ステレオ再生でどのミックスが再生されるかを明記します。動画を添える場合は、映像は決められた経路での試聴例であり、自由に移動するにはプレーヤーを開くことを伝えます。

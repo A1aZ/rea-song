@@ -1,4 +1,4 @@
-[REA-SONG](../../README.en.md)　/　[简体中文](../../skills/rea-song/references/scene.md) · [日本語](../ja/scene.md) · **English**
+[REA-SONG](../../README.en.md) · [繁體中文](../../README.zh-Hant.md)　/　[简体中文](../../skills/rea-song/references/scene.md) · [日本語](../ja/scene.md) · **English**
 
 # Build a stage from stems
 
@@ -10,10 +10,11 @@ Put `mix.wav`, `vocal.wav`, `piano.wav` and the following `scene.json` in one pr
 
 ```json
 {
+  "titles": {"en":"Vocal and piano","ja":"ボーカルとピアノ","zh-Hans":"人声与钢琴","zh-Hant":"人聲與鋼琴"},
   "description": "Vocal and piano stems with simulated stage depth.",
   "tracks": [
-    {"name": "Vocal", "path": "vocal.wav", "icon": "mic"},
-    {"name": "Piano", "path": "piano.wav", "icon": "keys"}
+    {"name": "Vocal", "path": "vocal.wav", "icon": "mic", "names": {"ja":"歌声","en":"Vocal","zh-Hans":"人声","zh-Hant":"人聲"}},
+    {"name": "Piano", "path": "piano.wav", "icon": "keys", "names": {"ja":"ピアノ","en":"Piano","zh-Hans":"钢琴","zh-Hant":"鋼琴"}}
   ]
 }
 ```
@@ -23,14 +24,14 @@ From the repository root, set `WORK` to that folder and choose a new output dire
 ```bash
 WORK="$HOME/Music/session"
 bash skills/rea-song/scripts/make.sh "$WORK/mix.wav" "$WORK/stage" scene \
-  --scene "$WORK/scene.json" --title "Vocal and piano"
+  --scene "$WORK/scene.json" --title "Vocal and piano" --lang en
 ```
 
 Open `stage/index.html` with headphones. Keep your input JSON with the project. The generated `stage/scene.json` is a report that omits the source paths.
 
 ## An orchestral example
 
-These seven stems fill 19 seats. Each stem has its own fader and solo button. `seats` controls how many instruments you see and affects the section’s width in Live mode. All seats on one track share its audio. Keep the parts you have and avoid merging or duplicating audio just to reach a count. If you have a single recording of the violin section, use one `violin` track and set its seat count.
+These seven synchronized stems fill 19 seats. Studio shows one instrument per part. Dots in front of an instrument show multiple seats. All seats in a section share one audio source, fader and solo button. Give separate tracks to first and second violins if you have two recordings. If you have a single recording of the whole section, use one `violin` track and specify its `seats`.
 
 ```json
 {
@@ -46,43 +47,42 @@ These seven stems fill 19 seats. Each stem has its own fader and solo button. `s
 }
 ```
 
-The packager sets the top-level `ensemble` flag in the output report if you have more than six tracks, use any new icon marked with ※ below, or specify `seats` on any track. Leave `ensemble` out of the input JSON.
-
 ## Scene settings
 
-| Top-level field | How to use it |
-| --- | --- |
-| `tracks` | Supply 2–30 synchronized stems. Add one object per part and pass the stereo mix separately. |
-| `sections` | Optional cue points, such as `[[0, "Intro"], [12.5, "Theme"]]`. Use increasing start times in seconds, all before the end of the track. Omit to hide the section picker. |
-| `subtitle`, `description` | Optional. The command-line subtitle takes precedence. The listening guide shows the description. Identify the source audio, estimated positions, separation artifacts and grouped parts here. |
+Use the original JSON as the source of truth. The generated report adds an `ensemble` flag and calculated positions. Leave those out of the input when using automatic seating.
 
-Each track needs `name` and `path`. The other fields are optional.
+| Setting | How to use it |
+| --- | --- |
+| `tracks` | Supply 2–30 synchronized stems, one object per part. Pass the stereo mix separately. |
+| `sections` | Optional cue points, such as `[[0, "Intro"], [12.5, "Theme"]]`. Use increasing times in seconds before the end of the piece. |
+| `title`, `subtitle`, `description` | Studio takes its title from `--title`, then the input title or the mix filename. A command-line subtitle also takes precedence. Use the description for audio sources, estimated placement, separation and grouped parts. |
+| `titles`, `subtitles`, `labels` | Studio translations. Use language codes as keys for titles and subtitles. Map each original cue or label to its own translations in `labels`, e.g. `{"Intro":{"ja":"前奏"}}`. |
+
+Each track requires `name` and `path`. The remaining fields are optional.
 
 | Track field | How to use it |
 | --- | --- |
-| `name`, `path` | Use a short label. Resolve audio paths relative to the **input JSON file**. |
-| `icon` | Choose an instrument from the table below. The default `layer` suits mixed or unidentified sources. |
-| `family` | The mixer groups tracks by family for seven or more stems. It infers the family from `icon` unless you specify one of `strings`, `woodwinds`, `brass`, `percussion`, `vocals`, `guitars`, `keys`, `rhythm`, `other`. |
-| `seats` | Optional integer within the range below. Defaults depend on the ensemble. |
-| `x`, `z` | Set both or leave both out for automatic placement. In the overhead view, `x` increases to the right (0.04–0.96) and `z` toward the audience (0.08–0.9). Start within 0.12–0.88 and 0.17–0.56 respectively. |
-| `platform`, `radius` | Riser height (0.08–2 m) and radius (0.9–2.1 m). Leave room to walk between risers. Overlapping risers cause a build error. |
-| `referencePan`, `referenceWidth` | Pan ranges from −1 (left) to +1 (right), with 0 at center. Width ranges from 0 to 1. Both affect only the reference mode, **声像参考**. |
-| `cymbals`, `cymbalPans` | For `drums` only. Supply hi-hat and crash in that order, e.g. `["hat.wav", "crash.wav"]`. Remove both from the main drum stem to prevent doubling. The renderer folds each file to mono and uses the same drum fader, solo switch and meter. Reference mode estimates both pans separately. To override them, set `cymbalPans` to two values from −1 to +1 in the same order. |
+| `name`, `path` | Use a short label. Resolve paths relative to the **input JSON**. |
+| `names`, `role` | Studio can use track-specific translations as shown above. Set `role` to `vocal`, `instrument` or `effect`. The instrumental switch mutes vocal tracks. By default, `mic` counts as vocal and other icons as instruments. |
+| `icon`, `family` | Choose an icon below. The default `layer` suits mixed sources. The mixer infers a family from the icon. Override it with `strings`, `woodwinds`, `brass`, `percussion`, `vocals`, `guitars`, `keys`, `rhythm` or `other`. |
+| `seats` | Integer in the range below. |
+| `x`, `z` | Supply both or neither. `x` increases to the right (0.04–0.96), `z` toward the audience (0.08–0.9). Studio groups nearby depths into curved rows. |
+| `platform`, `radius` | Riser height (0.08–2 m) and radius (0.9–2.1 m). Leave space around each source. Overlaps can prevent a build. |
+| `referencePan`, `referenceWidth` | Classic Lake reference listening uses pan from −1 (left) to +1 (right) and width from 0 to 1. |
+| `cymbals`, `cymbalPans` | On `drums`, list hi-hat and crash files in that order, e.g. `["hat.wav","crash.wav"]`. Studio mixes both into the drum stem. Lake estimates their pans separately in reference mode. Override these with two `cymbalPans` values from −1 to +1. For independent controls in Studio, omit both fields and add `hihat` and `crash` tracks. Keep these sounds out of the main drum file to avoid doubling. |
 
 ## Instruments and seats
 
-※ marks icons added in v1.2.0. Use only the code in the JSON.
-
 | Instruments | `icon` | Seats per track |
 | --- | --- | --- |
-| Strings | `violin`, `violin1`※, `violin2`※, `viola`, `cello`, `contrabass`※ | 1–12 |
-| Woodwinds | `flute`※, `oboe`※, `clarinet`, `bassoon`※ | 1–2 |
-| Brass | `horn`※, `trumpet`, `trombone`※ | 1–2 |
-| Orchestral percussion | `timpani`, `triangle`※, `crash`※, `bassdrum`※, `snare`※ | 1 |
+| Strings | `violin`, `violin1`, `violin2`, `viola`, `cello`, `contrabass` | 1–12 |
+| Woodwinds | `flute`, `oboe`, `clarinet`, `bassoon` | 1–2 |
+| Brass | `horn`, `trumpet`, `trombone`, `tuba` | 1–2 |
+| Orchestral percussion | `timpani`, `triangle`, `crash`, `bassdrum`, `snare`, `hihat` | 1 |
 | Vocals, guitars and keys | `mic`, `nylon`, `acoustic`, `keys` | 1 |
 | Rhythm and other | `bass`, `drums`, `perc`, `layer` | 1 |
 
-Use `violin1` and `violin2` for first and second violins, `contrabass` for double bass, `nylon` and `acoustic` for nylon- and steel-string guitars, and `perc` for hand percussion. Use `crash` for a separate pair of orchestral cymbals or `cymbals` on a `drums` track to share the kit fader.
+Use `violin1` and `violin2` for first and second violins, `contrabass` for double bass, `nylon` and `acoustic` for nylon- and steel-string guitars, and `perc` for hand percussion. Use `crash` and `hihat` for independent cymbal parts.
 
 Default seats depend on the total track count. The strings column lists first violins, second violins, violas, cellos and double basses in that order.
 
@@ -92,37 +92,43 @@ Default seats depend on the total track count. The strings column lists first vi
 | 7–12 | 4 / 3 / 3 / 2 / 2 | 1 |
 | 13–30 | 10 / 8 / 6 / 6 / 4 | 2 |
 
-`violin` and `violin1` have the same defaults. Existing small ensembles keep their original grouped models. Set `"seats": 1` explicitly to show a single violin.
+`violin` and `violin1` share the same defaults. Set `"seats": 1` to mark a single player.
 
-## How placement works
+## Listen in Studio
 
-In **Live 舞台** (live stage), you start in the audience. In a small group the singer usually stands front and center, the drums sit at the rear center, the strings sit on the left and the brass and timpani sit in the back row. The bass stays centered below the crossover near 128 Hz. Its complementary upper band follows the instrument, normally on the right. The renderer fills remaining positions by instrument role and channel balance.
+Studio opens on a light stage. The listener follows the camera in spatial mode. Turning off spatial audio restores the fixed stereo mix. Positions, height and room reflections are simulated. A stereo recording on its own cannot establish where the players stood.
 
-The scene uses meters. Horizontal position is `18 × (x − 0.5)` and depth is `24 × (z − 0.36)`. Raising or lowering the listener changes only the vertical coordinate.
+- Open the top-right mixer to switch languages. Set the initial language with `--lang zh-Hans`, `--lang zh-Hant`, `--lang en` or `--lang ja`. Supply translations for your own song and part names as shown above.
+- Move with the arrow keys or `W A S D`, turn with `Q E`, change height with `T F` and reset with `R`. Click the floor to walk there, click an instrument to approach it or hold to solo it.
+- Press `N` to show part names. Click a name to solo that part and click again to restore the ensemble. The mixer exposes every track even when there is no room for all names. Double-click a fader to reset it.
+- Press `1` for ribbons or `2` for the stage. Use Tour for a continuous route, or Director to follow musical entrances and section changes. Drag to take over. Press Space to pause and `H` for help.
+- Verify key entrances, the last decay and at least one section jump. Check that the correct track falls silent when muted. Longer songs and large ensembles need more memory for decoded audio. Test on a desktop first.
 
-**声像参考** (reference) estimates pan and width from the left and right RMS levels and the energy in the side signal. If the new stems were rearranged or centered, use the original stems, a passage where the instrument plays alone, or documented mix settings to set the reference. If evidence is unavailable, keep the estimates and document what they describe. Stereo balance alone cannot establish room geometry, source height or depth.
+Add `--mac` on macOS 14+ with Swift to build a locally signed Mac app. The app can use head tracking with compatible AirPods after motion access is granted. For the classic lakeside player, choose `--theme lake` when packaging. Its overhead editor and reference listening controls differ from Studio.
 
-## Preview a large ensemble
+## Export a video
 
-When the full labels do not fit on a small screen, the audience view uses the same part numbers as the overhead map. Match the numbers in **混音** (mixer) to read full names, adjust levels or solo individual parts.
+Keep the original scene, stems and Studio player together. The film renderer reads the **input** scene's stem paths. Preserve the order, names, icons, audio and alignment from the same build. Install Chrome or a Playwright-compatible Chromium, FFmpeg and ffprobe. From the repository root, use the `WORK` folder above with a piece at least five seconds long.
 
-With seven or more tracks, the camera starts higher and farther back in the audience. The listener moves with the camera. Try automatic placement first, then adjust positions and riser heights if the front row blocks the view. Starting **自动漫游** (auto tour) restores the packaged layout. The route follows the width of the ensemble and the positions of the front and back rows.
+```bash
+uv run --quiet --no-project --python 3.12 --script skills/rea-song/scripts/film.py \
+  "$WORK/stage/index.html" --scene "$WORK/scene.json" \
+  --out "$WORK/clip.mp4" --cover "$WORK/cover.png" --cover-time 0.5 \
+  --start 0 --duration 5 --fps 30 --size 1920x1080 --lang en \
+  --view stage --report "$WORK/clip.json"
+```
 
-On first play the browser decodes the mix and stems in sequence. At 44.1 kHz, 32-bit float stereo audio takes about 20.2 MiB per minute per track. For a three-minute piece, the seven stems above plus the mix need about 484.5 MiB for audio buffers alone. The page and 3D graphics need additional memory. Test long pieces or large ensembles on a desktop first.
+The MP4 contains H.264 video and stereo AAC audio. The binaural mix follows the camera. Choose `--view wave` for ribbons, `--size 1080x1920` for portrait or `--size 1080x1080` for a square. Both dimensions must be even and between 320 and 4096 pixels. Select one of the four player languages per export. Use a new filename each time. `--start` counts seconds from the song's beginning, `--cover-time` from the start of the clip. The clip must fit within the song. Omit `--duration` to render to the end.
 
-## Check the result
+Use `--fps` to choose 1–60 frames per second (default 30). Both views use the Director listening position. A close-up still includes the other instruments. To add a caption or switch views within the clip, pass `--text "$WORK/captions.json"` with a file like this.
 
-The player uses Simplified Chinese labels.
+```json
+{
+  "captions": [[0, 2, "Listen with headphones"], [2, 4, "Follow the piano"]],
+  "views": [[1.5, "wave"], [3.5, "stage"]]
+}
+```
 
-| Action | Expected result |
-| --- | --- |
-| Click the floor or an instrument, scroll, or use WASD or the arrow keys. Drag the view or turn with Q and E. | Distance, direction and reflections change as you move. |
-| Hold the right-side arrows, or use T to rise and F to descend. Click the height readout. | Height ranges from roughly 0.6 to 10 m. Instruments restrict descent above them. Clicking the readout restores automatic height. |
-| Open **俯视图** (overhead view). Drag the headphones, the direction arrow or an instrument. | Returning to 3D preserves the changes. R resets the listener and instruments. |
-| Press `N` in 3D and open **混音** (mixer). | Part names toggle on or off. In the example, both violin sections appear under strings with separate faders and solo buttons. |
-| Click a name twice, then open **混音** (mixer). | One click solos the part and the next restores the ensemble. A muted track's meter shrinks to dots. **纯伴奏** (instrumental) mutes all vocal tracks at once. The mixer also works without vocals. |
-| Start **自动漫游** (automatic tour), pause, resume, then drag the view. | The tour starts from the default layout and takes about 48 seconds per lap. Pausing stops movement. Dragging takes manual control. |
-| Press H, Esc or Space. | Toggle **操作提示** (tips), dismiss tips or play and pause. |
-| Try **选段** (sections), looping and all three listening modes. | Tracks stay synchronized. **立体声** (stereo) plays the fixed mix. Faders and solo apply in the two spatial modes. |
+Caption and view times are **absolute seconds in the song**. Keep captions in order without overlaps, with a short line of text for each. Space view changes at least 0.36 seconds apart. Optional `title`, `subtitle` and `cover` fields override the corresponding text. A single file can hold a separate object for each language, keyed by its code. Check the cover, transitions and sound on headphones before exporting a long clip. Only open local players you trust.
 
-For a new accompaniment, follow the [instrumental remake guide](remake.md). To change the player, edit [stage.html](../../skills/rea-song/assets/stage.html), [stage.css](../../skills/rea-song/assets/stage.css), [stage.js](../../skills/rea-song/assets/stage.js) or the [3D modules](../../skills/rea-song/assets/live/), then rebuild. The page embeds Three.js, models, images and audio for offline playback.
+See [rebuilding the arrangement](remake.md) for recorded samples and mix checks. To change the offline player itself, edit the [Studio modules](../../skills/rea-song/assets/studio/) and rebuild.

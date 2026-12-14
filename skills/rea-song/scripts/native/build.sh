@@ -26,6 +26,14 @@ mkdir -p "$contents/MacOS" "$contents/Resources"
 cp "$page" "$contents/Resources/index.html"
 cp "$src/../../LICENSE" "$contents/Resources/LICENSE"
 cp "$src/Info.plist" "$contents/Info.plist"
+for locale in zh-Hans zh-Hant en ja; do
+  resources="$contents/Resources/$locale.lproj"
+  mkdir -p "$resources"
+  for table in Localizable InfoPlist; do
+    cp "$src/$locale.lproj/$table.strings" "$resources/"
+    plutil -lint -s "$resources/$table.strings"
+  done
+done
 if [[ -f "$src/AppIcon.icns" ]]; then
   cp "$src/AppIcon.icns" "$contents/Resources/AppIcon.icns"
   plutil -insert CFBundleIconFile -string AppIcon.icns "$contents/Info.plist"

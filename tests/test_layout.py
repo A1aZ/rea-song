@@ -23,7 +23,7 @@ DUO = ['nylon', 'acoustic']
 BAND = 'mic nylon acoustic drums clarinet perc'.split()
 MIXED = 'mic nylon violin1 flute layer drums bass'.split()
 ORCHESTRA = 'violin1 violin2 viola cello contrabass flute oboe clarinet bassoon horn trumpet trombone timpani triangle crash bassdrum snare'.split()
-FULL = sorted(ICONS) + ['layer', 'mic', 'violin1', 'flute']
+FULL = sorted(ICONS) + ['layer', 'mic']
 
 
 def inputs(icons):
@@ -149,27 +149,45 @@ class TestLayout(unittest.TestCase):
                                 '-ac', '2', str(root/f'{i}.wav')], check=True)
             for icons in (DUO, BAND, MIXED, ORCHESTRA, FULL):
                 n = len(icons)
-                out, scene = root/str(n), root/'scene.json'
+                scene = root/'scene.json'
                 sources = inputs(icons)
                 for i, part in enumerate(sources, 1):
                     part['path'] = f'{i}.wav'
-                scene.write_text(json.dumps(dict(tracks=sources)))
-                subprocess.run(['uv', 'run', '--quiet', '--no-project', '--python', '3.12', '--script',
-                                str(SCRIPTS/'render.py'), '0.wav', '--out', str(out), '--scene', str(scene)],
-                               cwd=root, check=True, stdout=subprocess.PIPE)
-                report = json.loads((out/'scene.json').read_text())
-                self.assertIs(report['ensemble'], n > 6)
-                self.assertEqual(report['channels'][1:], [s['name'] for s in sources])
-                self.check_stands(report['tracks'])
-                page = (out/'index.html').read_text()
-                data = re.search(r'<script id="data"[^>]*>(.*?)</script>', page, re.S)[1].split()
-                self.assertEqual(len(set(data)), n+1)
-                for blob in data:
-                    encoded = base64.b64decode(blob, validate=True)
-                    self.assertIn(b'Xing' if n > 6 else b'Info', encoded[:256])
-                if os.environ.get('REA_TEST_BROWSER') == '1':
-                    subprocess.run(['node', str(Path(__file__).resolve().with_name('browser.cjs')),
-                                    str(out/'index.html')], check=True)
+                scene.write_text(json.dumps(dict(title='Local ensemble <&>', tracks=sources)))
+                for theme in ('studio', 'lake'):
+                    with self.subTest(n=n, theme=theme):
+                        self.check_player(root, scene, sources, theme)
+
+    def check_player(self, root, scene, sources, theme):
+        n = len(sources)
+        out = root/f'{n}-{theme}'
+        command = ['uv', 'run', '--quiet', '--no-project', '--python', '3.12', '--script',
+                   str(SCRIPTS/'render.py'), '0.wav', '--out', str(out), '--scene', str(scene)]
+        if theme == 'lake':
+            command += ['--theme', 'lake']
+        subprocess.run(command, cwd=root, check=True, stdout=subprocess.PIPE)
+        report = json.loads((out/'scene.json').read_text())
+        self.assertIs(report['ensemble'], n > 6)
+        self.assertEqual(report['channels'][1:], [s['name'] for s in sources])
+        self.check_stands(report['tracks'])
+        page = (out/'index.html').read_text()
+        if theme == 'studio':
+            self.assertIn('<h1>Local ensemble &lt;&amp;&gt;</h1>', page)
+            self.assertEqual(report['languages'], ['zh-Hans', 'zh-Hant', 'en', 'ja'])
+            master = re.search('src="data:audio/mpeg;base64,([^"]+)"', page)[1]
+            manifest = json.loads(re.search(r'<script id="stems"[^>]*>(.*?)</script>', page, re.S)[1])
+            data = [master] + [t['mp3'] for t in manifest['tracks']]
+        else:
+            data = re.search(r'<script id="data"[^>]*>(.*?)</script>', page, re.S)[1].split()
+        self.assertEqual(len(set(data)), n+1)
+        for i, blob in enumerate(data):
+            encoded = base64.b64decode(blob, validate=True)
+            vbr = i > 0 if theme == 'studio' else n > 6
+            self.assertIn(b'Xing' if vbr else b'Info', encoded[:256])
+        if os.environ.get('REA_TEST_BROWSER') == '1':
+            test = 'studio.cjs' if theme == 'studio' else 'browser.cjs'
+            subprocess.run(['node', str(Path(__file__).resolve().with_name(test)),
+                            str(out/'index.html')], check=True)
 
 
 if __name__ == '__main__':

@@ -148,7 +148,7 @@ def build(args, work):
     tracks, ensemble = prepare(sources)
     if args.scene and any(not isinstance(s.get('path'), str) or not s['path'].strip() for s in sources):
         raise ValueError('每个声部都需要音频文件路径 path')
-    meta = dict(title=args.title or args.audio.stem, subtitle=args.subtitle or scene.get('subtitle','3D Live'),
+    meta = dict(title=args.title or scene.get('title') or args.audio.stem, subtitle=args.subtitle or scene.get('subtitle','3D Live'),
                 duration=n/RATE, wave=waveform(mix), ensemble=ensemble, tracks=tracks, channels=['立体声混音'], extras=[],
                 sections=chapters(scene.get('sections', []), n/RATE), prints=[],
                 description=scene.get('description','Live 模拟舞台站位，声像参考估计左右分布。'))
@@ -167,6 +167,24 @@ def build(args, work):
         if len(s) < n:
             return np.pad(s,((0,n-len(s)),(0,0)))
         return s[:n]
+    if args.theme == 'studio':
+        from studio import publish
+        def get_audio(i):
+            if not args.scene:
+                return layers[i][1]
+            source = sources[i]
+            s = aligned(source['path'])
+            if 'cymbalPans' in source and 'cymbals' not in source:
+                raise ValueError('cymbalPans 需要两条独立的镲片文件')
+            if 'cymbals' in source:
+                pair = source['cymbals']
+                if tracks[i]['icon']!='drums' or not isinstance(pair,list) or len(pair)!=2 or not all(isinstance(p,str) for p in pair):
+                    raise ValueError('鼓组可选 cymbals 需提供踩镲、落镲两个文件路径')
+                for path in pair:
+                    s = s + aligned(path)
+            return s
+        publish(args, work, scene, sources, meta, mix, get_audio, HOME)
+        return
     meta['originalGain'] = pack(mix)
     del mix
     for j, info in enumerate(sources):
@@ -235,6 +253,9 @@ def main():
     p.add_argument('--title')
     p.add_argument('--subtitle')
     p.add_argument('--scene',type=Path)
+    p.add_argument('--theme', choices=('studio','lake'), default='studio',
+                   help='Light concert studio (default) or the classic lake player')
+    p.add_argument('--lang', choices=('zh-Hans','zh-Hant','en','ja'),default='zh-Hans')
     p.add_argument('--mac',action='store_true')
     args=p.parse_args()
     if args.out.exists() or args.out.is_symlink(): p.error('请选择新的输出目录，已有文件不会被覆盖')

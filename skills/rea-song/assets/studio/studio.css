@@ -1,0 +1,95 @@
+#direct{display:flex;align-items:center;gap:5px}
+#direct[aria-pressed=true],#backing[aria-pressed=true]{color:#fff;background:#363b5c}
+#direct svg{stroke:currentColor;fill:none;stroke-width:1.65;stroke-linejoin:round}
+#panel .settings{justify-content:space-between}
+.settings select{min-width:6em;border:0;border-radius:9px;background:#ffffffa8;padding:5px;color:inherit;font:inherit}
+.settings button{font:inherit;white-space:nowrap;background:#fff9;border-radius:10px;padding:6px}
+#panel .levels .label{overflow:hidden;text-overflow:ellipsis}
+hgroup h1,hgroup p{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:48vw;margin-inline:auto}
+@media(max-width:800px){#tour span{display:none}hgroup h1,hgroup p{max-width:84vw}}
+.walkTools #direct{width:auto;min-width:38px;aspect-ratio:auto;height:clamp(37px,2.85vw,50px);padding:0 1.04em;gap:.5em;flex:none;white-space:nowrap;justify-content:center}
+#direct span,#tour span{white-space:nowrap;line-height:1}
+#direct svg{flex-shrink:0}
+@media(max-width:1279px){
+ .walkTools #direct{width:37px;height:37px;padding:0;min-width:0}
+ #direct span{display:none}
+}
+@media(max-width:460px){.walkTools #direct{width:34px;height:34px}.walkTools{gap:4px}}
+@media(max-width:360px){.walkTools #direct{width:29px;height:29px}}
+
+/* Keep the song visible when the camera moves in. Separate it from the solo chip. */
+.closeup hgroup,main:has(#soloBar:not([hidden])) hgroup{
+ top:calc(clamp(22px,3.7vh,50px) + clamp(38px,3.58vw,62px) + 10px);
+ padding:.43em 1.15em .52em;border-radius:18px;background:#f9faffcf;
+ -webkit-backdrop-filter:blur(15px);backdrop-filter:blur(15px)
+}
+.closeup hgroup h1,main:has(#soloBar:not([hidden])) h1{font-size:clamp(17px,1.48vw,27px);letter-spacing:.025em}
+.closeup hgroup p,main:has(#soloBar:not([hidden])) hgroup p{font-size:clamp(12px,1vw,16px);margin-top:3px}
+#soloBar{max-width:37vw}
+#soloBar span{min-width:0;text-overflow:ellipsis;overflow:hidden}
+#coach:not(.folded){min-width:max-content}
+#panel #passage,#panel .mixRow #masterLevel{min-width:0}
+#panel .levels .label .partName{min-width:0;overflow:hidden;text-overflow:ellipsis}
+#panel .levels .label::before{flex-shrink:0}
+@media(max-width:1279px){
+ #tour span{display:none}
+ #tour{width:37px;padding:0;gap:0}
+}
+@media(max-width:1100px){
+ #soloBar{top:calc(4vh + 43px);max-width:51vw}
+ main:has(#soloBar:not([hidden])) hgroup{top:calc(4vh + 83px)}
+}
+@media(max-width:890px){
+ #coach:not(.folded){min-width:0}
+ #gestures div{gap:.26em}
+ #gestures svg{display:none}
+ hgroup h1,hgroup p{max-width:48vw}
+}
+@media(max-width:790px),(max-aspect-ratio:6/5){
+ .modes{left:5%;transform:none}
+ hgroup{top:max(14%,78px)}
+}
+@media(max-width:670px){
+ hgroup h1,hgroup p{max-width:84vw}
+ #soloBar{top:calc(3% + 46px);max-width:89vw}
+ main:has(#soloBar:not([hidden])) hgroup{top:calc(3% + 86px)}
+ .closeup hgroup{top:calc(3% + 48px)}
+ #coach:not(.folded){font-size:clamp(10px,3vw,12px)}
+ #coach #gestures{gap:6px}
+ #coach #gestures div{flex-wrap:wrap;justify-content:center;gap:1px .32em}
+ #panel .levels .part input{width:18vw;max-width:80px}
+}
+@media(max-width:420px){
+ .brand svg{display:none}
+ .modes button{padding-inline:.75em}
+}
+@media(max-width:375px){
+ .modes button{padding-inline:.52em}
+ .brand{font-size:11px}
+ nav{gap:4px}
+ #spatial{padding-inline:.65em;font-size:11px}
+ #tour{width:31px;height:31px}
+ #coach #gestures div{flex-direction:column}
+}
+@media(max-width:340px){
+ .modes button{font-size:11px;padding-inline:.48em}
+ .walkTools button,#tour{width:29px;height:29px}
+ #spatial .switchTrack{display:none}
+ .round{width:31px;height:31px}
+}
+/* Leave a clear band for the navigation row in short windows, including native tracking. */
+@media(min-width:791px) and (min-aspect-ratio:6/5){
+ hgroup{top:max(10.4vh,calc(clamp(22px,3.7vh,50px) + clamp(38px,3.58vw,62px) + 8px))}
+}
+#nameLayer button{gap:5px}
+#nameLayer .activity{height:12px;display:inline-flex;align-items:center;gap:1.5px}
+#nameLayer .activity i{border-radius:5px;background:currentColor;width:2px;height:2px}
+#nameLayer .activity i:nth-child(1){height:calc(2px + var(--level,0)*4px)}
+#nameLayer .activity i:nth-child(2){height:calc(2px + var(--level,0)*8px)}
+#nameLayer .activity i:nth-child(3){height:calc(2px + var(--level,0)*10px)}
+#nameLayer .activity i:nth-child(4){height:calc(2px + var(--level,0)*6px)}
+#nameLayer .activity i:nth-child(5){height:calc(2px + var(--level,0)*3px)}
+@media(max-width:670px){
+ #nameLayer button{gap:3px}
+ #nameLayer .activity{gap:1px}
+}

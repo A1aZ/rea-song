@@ -1,120 +1,109 @@
-<p align="center"><a href="README.md">简体中文</a>　·　<b>日本語</b>　·　<a href="README.en.md">English</a></p>
+<p align="center"><a href="README.md">简体中文</a>　·　<a href="README.zh-Hant.md">繁體中文</a>　·　<a href="README.en.md">English</a>　·　<b>日本語</b></p>
 
 <p align="center"><img src="docs/brand/hero.png" width="100%" alt="REA-SONG · Spatial audio for Codex"></p>
 
 <h1 align="center">ヘッドホンで、曲の中を歩こう</h1>
 
-<p align="center">手元の曲やステムから、自由に歩ける 3D ステージを Codex で作れます。<br>客席からギターのそばへ、そしてドラムの後ろへ。位置や向きで音の聞こえ方が変わります。</p>
+<p align="center">手元の曲やステムから、自由に歩ける 3D ステージを Codex で作れます。<br>客席からバイオリンのそばへ、そしてドラムの後ろへ。向きを変えると、音の方向や距離感、バランスが変わります。</p>
 
-<p align="center"><a href="https://github.com/A1aZ/rea-song/releases/download/v1.2.0/rea-song.zip"><b>スキルをダウンロード ↗</b></a>　·　<a href="https://github.com/A1aZ/rea-song/releases/tag/v1.2.0">v1.2.0</a>　·　<a href="LICENSE">MIT</a>　·　<a href="docs/ja/scene.md">ステムの配置</a>　·　<a href="docs/ja/remake.md">伴奏の再制作</a></p>
+<p align="center"><a href="https://github.com/A1aZ/rea-song/releases/download/v1.3.0/rea-song.zip"><b>スキルをダウンロード ↗</b></a>　·　<a href="https://github.com/A1aZ/rea-song/releases/tag/v1.3.0">v1.3.0</a>　·　<a href="LICENSE">MIT</a>　·　<a href="docs/ja/scene.md">ステムの配置</a>　·　<a href="docs/ja/remake.md">伴奏の再制作</a></p>
 
-<p align="center"><a href="docs/stage.png"><img width="100%" alt="湖畔のステージでナイロン弦ギターに近づく様子" src="docs/tour.webp"></a><br><sub>テスト信号で動かしたプレーヤーのデモ。クリックで高解像度の静止画を表示</sub></p>
+<p align="center"><a href="docs/stage.png"><img width="100%" alt="17 パートを楽器ごとに配置した Studio ステージ" src="docs/stage.png"></a><br><sub>17 トラックのテストシーン · クリックで拡大</sub></p>
 
 ## 最初のステージを作る
 
 > [!TIP]
-> Codex では、モデルに **GPT-6.3 Astra**、推論レベルに **Ultra** をおすすめします。特に曲全体の耳コピ、伴奏の再制作、ステージの配置をまとめて行う場合に向いています。Ultra が表示されない場合は、選択できる最高レベルをお試しください。[モデルと推論レベルの設定](https://help.openai.com/en/articles/20001354-choosing-a-model-in-chatgpt)
+> 曲全体の耳コピ、伴奏の再制作、ステージの配置には、Codex で選べる場合は **GPT-6.3 Astra** と推論レベル **Ultra** の組み合わせをおすすめします。Ultra が表示されない場合は、選択できる最高レベルをお試しください。[モデルと推論レベルの設定](https://help.openai.com/en/articles/20001354-choosing-a-model-in-chatgpt)
 
 **1　スキルをインストールする**　次の一文を Codex に送り、インストール後に Codex を再起動します。
 
 ```text
-$skill-installer を使って https://github.com/A1aZ/rea-song/tree/v1.2.0/skills/rea-song をインストールしてください。
+$skill-installer を使って https://github.com/A1aZ/rea-song/tree/v1.3.0/skills/rea-song をインストールしてください。
 ```
 
-手動で入れる場合は [rea-song.zip](https://github.com/A1aZ/rea-song/releases/download/v1.2.0/rea-song.zip) を展開し、`rea-song` フォルダごと `~/.codex/skills/` に置きます。`CODEX_HOME` を指定している場合は、その中の `skills/` を使います。
+手動で入れる場合は [rea-song.zip](https://github.com/A1aZ/rea-song/releases/download/v1.3.0/rea-song.zip) を展開し、`rea-song` フォルダごと `~/.codex/skills/` に置きます。`CODEX_HOME` を指定している場合は、その中の `skills/` を使います。
 
-**2　音源を添付する**　利用許諾のある音源を選び、どこで聴きたいかを Codex に伝えます。
+**2　使用許諾のある音源を添付する**　たとえば、こんなふうに頼んでみてください。
 
-> $rea-song で、この曲をオフラインで聴ける 3D ステージにしてください。ボーカルを中央に、ドラムを奥に置いてください。客席からステージに上がって、ベースだけを聴いてみたいです。
+> $rea-song で、オフラインで聴ける 3D ステージを作ってください。ボーカルは中央、ドラムは奥に置いてください。まずサビの前後 15 秒を新しい伴奏で試聴したいです。ベースは単独で聴けるようにしてください。
 
-**初期設定では、すべての楽器パートを作り直します。** 「3D ステージにして」と頼むだけで、原曲の歌声、ハモリ、タイミングを残し、原曲のアレンジを耳で聴き取って採譜します。各パートは実際の楽器を録音したサンプルか新録の演奏で再現します。インスト曲には歌声を加えません。
+**3　ヘッドホンで聴く**　生成された `index.html` を開き、スペースキーで再生します。床をクリックして歩き、画面をドラッグして向きを変えます。右上のミキサーで日本語、简体中文、繁體中文、English を切り替えられます。
 
-**3　ヘッドホンで聴く**　生成された `index.html` を開き、スペースキーで再生します。床をクリックして歩き、画面をドラッグして向きを変えます。ドラムに背を向けてから、振り返ってみてください。音の方向や距離感、響きが変わります。
+## 音源を選ぶ
 
-## ステージで鳴らす音
+**初期設定では、原曲の歌声、ハモリ、タイミングを残し、すべての楽器パートを作り直します。** Codex が耳で聴き取って採譜し、生楽器の録音サンプルや新録の演奏で原曲のアレンジを再現します。インスト曲には歌声を加えません。自然な演奏に近づけるため、譜面とサンプルの立ち上がりに合わせて、音のつながりや同音の連打、フレーズの強弱を調整します。同じ箇所を同じくらいの音量で聴き比べ、音の入り方や余韻を確かめてください。
 
-[再制作ガイド](docs/ja/remake.md)に沿って採譜、音源選び、ミックスを行い、新しいステレオミックスと同期したステムを [`scene`](docs/ja/scene.md) に渡します。ステムを添付しただけでも、標準の再制作手順が適用されます。分離した歌声には楽器音が残る場合があります。ステージの奥行きはシミュレーションです。
+分離した歌声には伴奏が混じる場合があります。聴き取った音符や音源の位置には推定が含まれます。適切なサンプルが見つからないときは、合成音色や元の伴奏を使う前に確認します。別途作り直した効果音は出所を明記します。[伴奏の再制作と試聴](docs/ja/remake.md)
 
-必要なサンプルが見つからない場合は、ほかの実録音源を探し、それでも不足するパートをお知らせします。元の伴奏やシンセの音で代用するのは、利用者が了承した場合に限ります。個別に再現した効果音は制作記録に明記します。
+手元の録音をそのまま聴きたい場合は、「元の伴奏を残す」「このステムをそのまま使う」「空間オーディオで手早く試聴する」と指定してください。
 
-### 原曲や手元のステムをそのまま聴くには
-
-元の伴奏を残したい場合や、指定したステムをそのまま使いたい場合は、その旨を伝えてください。パートの分離、空間オーディオの試聴、既存プレーヤーの調整だけを指定した場合も、その作業に限って進めます。
-
-> $rea-song で、添付したステムをそのまま 3D ステージに配置してください。ステレオ再生には手元のミックスを使ってください。
-
-| 指定できる音源と試聴方法 | モード | ステージ上のパート |
+| 素材や目的 | モード | 処理内容 |
 | --- | --- | --- |
-| 指定したステムとミックス | [`scene`](docs/ja/scene.md) | 2〜30 本の独立したステム。楽器、席数、配置、曲の区間を指定可能 |
-| ポップスの完成音源 | `pop` | HTDemucs がボーカル、ドラム、ベース、その他の伴奏を推定 |
-| 弦楽器と木管楽器が中心の録音 | `chamber` | SynthSOD モデルがバイオリン、ビオラ、木管、低弦を推定 |
-| 電子音楽や環境音 | `layers` | 周波数、音の立ち上がり、左右の音量から 4 層に分解。モデルは不要 |
+| 同期したステムとフルミックス | `scene` | 既存のミックスや再制作した音源をプレーヤーに収録 |
+| ポップスの試聴 | `pop` | HTDemucs で歌声、ドラム、ベース、その他の伴奏を推定 |
+| 弦楽器と木管楽器の試聴 | `chamber` | SynthSOD でバイオリン、ビオラ、木管、低弦を推定 |
+| 電子音楽や環境音の試聴 | `layers` | 周波数、立ち上がり、左右の音量差で 4 層に分割 |
 
-## 二重奏からオーケストラまで
+## デュオからオーケストラまで
 
-[`scene`](docs/ja/scene.md) は **2〜30 本の独立したステム**に対応しています。第 1 バイオリンと第 2 バイオリンが別々のステムなら、それぞれをソロで聴けます。第 1 バイオリンを 6 席にすると、ステージには 6 挺が並び、音量は 1 本のフェーダーで調整できます。数合わせのためにステムをまとめたり複製したりせず、元のパート分けを生かしてください。
+明るい配色の **Studio** が標準です。**2〜30 本の独立したステム** に合わせて配置が変わり、楽器と曲線は対応するパートの音量に合わせて動きます。第 1・第 2 バイオリンも別々にソロにできます。複数席のパートは床の印で席数を示します。席を増やしても音源は 1 本のままです。
 
-> $rea-song で、このステムをオーケストラの配置にしてください。第 1 バイオリンは 6 席、第 2 バイオリンは 4 席。木管は中央に、金管と打楽器は後列に置いてください。
+<p align="center"><a href="docs/orchestra.png"><img width="100%" alt="ワイド画面のオーケストラ配置" src="docs/orchestra.png"></a><br><sub>独立した 30 トラック · ワイド画面 · 合成テスト音を使用</sub></p>
 
-<p align="center"><a href="docs/orchestra.png"><img width="100%" alt="客席から見た弦楽器、木管楽器、金管楽器、打楽器の配置" src="docs/orchestra.png"></a><br><sub>17 パート、53 席。テスト信号で作成したステージ例。クリックで拡大</sub></p>
-
-## ステージを歩く
-
-プレーヤーの表示は簡体字中国語です。下表には画面上のボタン名を併記しています。
-
-| 操作 | 方法 |
+| やりたいこと | Studio の操作 |
 | --- | --- |
-| 移動と方向転換 | `W A S D` または矢印キーで移動、`Q E` で回転、`R` でリセット |
-| 高さと配置の調整 | `T F` で上下に移動。「俯视图」（俯瞰図）で楽器やヘッドホン、向きを示す矢印をドラッグ |
-| パート名の表示切り替え | 3D 画面で `N` を押すと表示・非表示が切り替わります。非表示でも「混音」（ミキサー）でソロにできます |
-| パートをソロで聴く | パート名をクリックしてソロにし、再度クリックして全体に戻す。「混音」（ミキサー）で音量を調整 |
-| 自動で巡る | 「自动漫游」（自動ツアー）をクリック。スペースキーで一時停止と再開、ドラッグで手動に戻す |
+| 曲線と 3D ステージを切り替える | `1` で曲線、`2` でステージ。パネルから楽器の平面表示も選べます |
+| 自由に移動する | `W A S D` または矢印キーで移動、`Q E` で方向転換、`T F` で上下移動、`R` でリセット |
+| 楽器に近づく、ソロで聴く | クリックで接近、長押しでソロ。`N` で名前を表示し、名前のクリックでソロを切り替えます |
+| 音量調整、曲中の移動、リピート | 右上のパネルを開きます。空間オーディオをオフにすると固定のステレオミックスを聴けます |
+| カメラに任せる | 「演出」は曲の展開や楽器の入りに合わせて視点を切り替えます。自動ツアーはステージを連続して巡ります。ドラッグで手動操作に戻れます |
 
-Web 版はオフラインで再生できます。WebGL が使えない場合は俯瞰図に切り替わります。Mac 版ではモーション検出対応の AirPods が使えます。モーションへのアクセスを許可して「头部追踪」（ヘッドトラッキング）を有効にし、画面に向かって「重置方位」（向きのリセット）を押します。
+<p align="center"><a href="docs/tour.webp"><img width="100%" alt="自動ツアーのデモ" src="docs/tour.webp"></a><br><sub>プレーヤーの自動ツアー</sub></p>
 
-7 トラック以上では、ミキサーが楽器群ごとに分かれます。カメラは客席の後方の高い位置から始まるので、全体を見渡してから自動ツアーを試してみてください。曲が長いほど、またステムが多いほど、デコードに多くのメモリを使います。まずはパソコンでの試聴をおすすめします。
+ページはオフラインで再生できます。WebGL が使えない環境では平面表示を利用できます。長い曲や大編成の作品は、まずパソコンでお試しください。Mac 版はモーション検出対応の AirPods でヘッドトラッキングを使えます。モーションへのアクセスを許可し、追跡をオンにして、画面に向かって正面をリセットします。
+
+## 動画を書き出す
+
+> $rea-song で、サビの 15 秒を自動演出の動画にしてください。縦長は繁体字中国語、横長は英語、正方形は日本語で、それぞれカバー画像もお願いします。
+
+Studio では横長（16∶9）、縦長（9∶16）、正方形（1∶1）の MP4 を、プレーヤーと同じ 4 言語で書き出せます。動画ではカメラの動きに沿ったバイノーラル音声を楽しめます。自由に歩くにはプレーヤーを開いてください。
 
 <details>
-<summary><b>動作環境、コマンドライン、テスト</b></summary>
+<summary><b>コマンドラインで音源、プレーヤー、動画を作る</b></summary>
 
-Bash、[uv](https://docs.astral.sh/uv/)、[FFmpeg と ffprobe](https://ffmpeg.org/download.html) が必要です。`chamber` には curl も必要です。初回に Python 3.12、依存パッケージ、モデルの重みをダウンロードすることがあります。リポジトリのルートで入力パスを書き換え、未作成の出力先を指定して実行します。
+リポジトリのルートから実行します。Bash、[uv](https://docs.astral.sh/uv/)、[FFmpeg と ffprobe](https://ffmpeg.org/download.html) が必要です。`chamber` には curl、動画の書き出しには Chrome または Chromium も必要です。初回は Python 3.12、依存パッケージ、モデルの重みをダウンロードする場合があります。必要な手順を選び、例のパスを置き換えて、新しい出力先を指定してください。動画の例には 15 秒以上の曲を使います。
 
-新しいミックスとステムを用意してから、ステージを作成します。
+**録音サンプルで 1 パートを演奏する**　音符とローカルサンプルの対応表を含む JSON 楽譜を用意します。`--style` には `auto`、`symphonic`、`pop`、`rock`、`jazz`、`rap` が使えます。レポートで各音の立ち上がりやつながり、長さの足りないサンプルを確認できます。
 
 ```bash
-bash skills/rea-song/scripts/make.sh "$PWD/mix.wav" "$PWD/out/band" scene \
-  --scene "$PWD/stems/scene.json" --title "湖畔のライブ"
+WORK="$HOME/Music/session"
+uv run --quiet --no-project --python 3.12 --script skills/rea-song/scripts/perform.py \
+  "$WORK/strings.json" "$WORK/strings-preview.wav" \
+  --style auto --report "$WORK/strings-preview.json"
 ```
 
-元の録音を空間オーディオで手早く試聴したい場合は、以下のコマンドでパートを分離します。この処理では楽器の再演は行いません。
+**プレーヤーを作る**　フルミックスと、[入力シーン](docs/ja/scene.md)で指定した同期済みステムを用意します。`make.sh` はステージの作成や試聴用の音源分離に使います。Studio の `--lang` には `zh-Hans`、`zh-Hant`、`en`、`ja` が使えます。`--theme lake` を指定すると従来の湖畔ステージになります。Swift ツールチェーンのある macOS 14 以降では `--mac` を追加するとアドホック署名のアプリをビルドできます。
 
 ```bash
-bash skills/rea-song/scripts/make.sh "$HOME/Music/song.wav" "$PWD/out/pop" pop
+WORK="$HOME/Music/session"
+bash skills/rea-song/scripts/make.sh "$WORK/mix.wav" "$WORK/stage" scene \
+  --scene "$WORK/scene.json" --theme studio --lang ja
 ```
 
-Swift ツールチェーンを備えた macOS 14 以降では、末尾に `--mac` を付けるとローカルでアドホック署名したアプリを作成できます。
+**動画とカバー画像を書き出す**　Studio の `index.html` と、ビルド時に入力した元の `scene.json` を使います。出力先の同名レポートには音源のパスがありません。横長には `1920x1080`、正方形には `1080x1080` を指定します。[動画の設定](docs/ja/scene.md#動画を書き出す)
 
 ```bash
-bash tests/smoke.sh
-REA_TEST_MODELS=1 bash tests/smoke.sh
-```
-
-最初のコマンドはテスト信号を使って `scene` と `layers` を検証します。次のコマンドでは 2 種類の分離モデルもテストします。Mac で末尾に `--mac` を付けるとアプリのビルドと頭の動きのシミュレーションを確認できます。
-
-Python 3 で配置をテストします。次のコマンドは 2、6、7、17、30 トラックのステージもビルドします。Node.js、Playwright と Chromium または Chrome が入っていれば、先頭に `REA_TEST_BROWSER=1` を付けて、オフライン再生、楽器群ごとのソロ操作、狭い画面での表示を確認できます。
-
-```bash
-REA_TEST_PACK=1 python3 tests/test_layout.py
+WORK="$HOME/Music/session"
+uv run --quiet --no-project --python 3.12 --script skills/rea-song/scripts/film.py \
+  "$WORK/stage/index.html" --scene "$WORK/scene.json" \
+  --out "$WORK/clip.mp4" --cover "$WORK/cover.png" \
+  --start 0 --duration 15 --size 1080x1920 --fps 30 --lang ja
 ```
 
 </details>
 
-音声はローカルで処理します。出力ページとアプリには再生可能な音声が含まれるため、共有前に利用許諾の範囲を確認してください。楽曲、サンプル音源集、モデルの重み、ビルド済みアプリはスキルに同梱していません。
+音源のレンダリング、プレーヤーの作成、動画の書き出しはローカルで行います。ページ、アプリ、動画には再生可能な音声が含まれます。共有前に権利をご確認ください。楽曲、サンプルライブラリ、モデルの重み、ビルド済みアプリはスキルに含まれません。
 
-## ライセンス
+独自のコードと文書には [MIT ライセンス](LICENSE) が適用されます。プロジェクト名やロゴの商標権は含まれません。第三者のコンポーネント、サンプル、モデルの重み、音楽には[それぞれのライセンス](skills/rea-song/THIRD_PARTY.md)が適用されます。
 
-REA-SONG 独自のコードとドキュメントには [MIT ライセンス](LICENSE) が適用されます。名称やロゴの商標権は含まれません。第三者のコンポーネント、モデルの重み、サンプル音源、楽曲にはそれぞれの利用条件が適用されます。[ライセンスの詳細](skills/rea-song/THIRD_PARTY.md)
-
----
-
-<p align="center"><a href="skills/rea-song/SKILL.md">スキル定義</a>　·　<a href="skills/rea-song/THIRD_PARTY.md">サードパーティ製品</a>　·　<a href="tests/smoke.sh">テスト</a>　·　<a href="https://github.com/A1aZ/rea-song/releases">リリース履歴</a></p>
+<p align="center"><a href="skills/rea-song/SKILL.md">スキル定義</a>　·　<a href="skills/rea-song/THIRD_PARTY.md">サードパーティ製品</a>　·　<a href="tests/smoke.sh">ローカルテスト</a>　·　<a href="https://github.com/A1aZ/rea-song/releases">リリース履歴</a></p>
