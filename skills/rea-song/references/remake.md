@@ -1,3 +1,5 @@
+[REA-SONG](https://github.com/A1aZ/rea-song)　/　**简体中文** · [日本語](https://github.com/A1aZ/rea-song/blob/main/docs/ja/remake.md) · [English](https://github.com/A1aZ/rea-song/blob/main/docs/en/remake.md)
+
 # 保留原唱，重新演奏器乐
 
 ## 以声音来源界定重制范围

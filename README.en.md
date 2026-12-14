@@ -1,0 +1,85 @@
+<p align="center"><a href="README.md">简体中文</a>　·　<a href="README.ja.md">日本語</a>　·　<b>English</b></p>
+
+<p align="center"><a href="docs/brand/rea-song-1024.png"><img src="docs/brand/hero.png" width="100%" alt="REA-SONG · Spatial audio for Codex"></a></p>
+
+<h1 align="center">Step inside a song</h1>
+
+<p align="center">A Codex skill that turns a local recording or stems into a 3D stage you can walk through.<br>Move from the audience to the guitar, then behind the drums. Hear the mix change with every turn.</p>
+
+<p align="center"><a href="https://github.com/A1aZ/rea-song/releases/latest/download/rea-song.zip"><b>Download skill ↗</b></a>　·　<a href="https://github.com/A1aZ/rea-song/releases/tag/v1.0.1">v1.0.1</a>　·　<a href="docs/en/scene.md">Stem setup</a>　·　<a href="docs/en/remake.md">Rebuild a backing track</a>　·　<a href="https://github.com/A1aZ/rea-song/releases/latest/download/rea-song-icons.zip">Icon pack</a></p>
+
+<p align="center"><a href="docs/stage.png"><img width="100%" alt="Moving from the audience to a nylon-string guitar on the lakeside stage" src="docs/tour.webp"></a><br><sub>Player walkthrough with synthetic test signals. Click for the full-resolution still.</sub></p>
+
+## Make your first stage
+
+**1　Install the skill.** Send this to Codex, then restart it.
+
+```text
+Use $skill-installer to install https://github.com/A1aZ/rea-song/tree/v1.0.1/skills/rea-song
+```
+
+For a manual install, extract [rea-song.zip](https://github.com/A1aZ/rea-song/releases/latest/download/rea-song.zip) and place the entire `rea-song` folder in `~/.codex/skills/`. If you set `CODEX_HOME`, use its `skills/` directory.
+
+**2　Attach a recording** you have permission to use. Tell Codex where you want to listen from.
+
+> Use $rea-song to build an offline 3D stage from this track. Put the singer in the center and the drums at the back. I want to walk up from the audience and solo the bass.
+
+**3　Put on headphones.** Open the generated `index.html` and press Space. Click the floor to walk and drag to turn. Try facing away from the drums, then turn back. Direction, distance and room reflections change as you move.
+
+## Choose a workflow
+
+| Source | Mode | What you hear |
+| --- | --- | --- |
+| Aligned stems and a stereo mix | [`scene`](docs/en/scene.md) | Two to six sources with custom instruments, positions and song sections |
+| A finished pop track | `pop` | HTDemucs estimates vocals, drums, bass and other accompaniment |
+| Strings and woodwinds | `chamber` | A SynthSOD model estimates violin, viola, woodwinds and low strings |
+| Electronic or ambient music | `layers` | Four layers based on frequency, attacks and stereo energy, with no model download |
+
+### Keep the vocal and rebuild the band
+
+> Use $rea-song to keep the original vocal and play the accompaniment with sampled instruments on the same timeline. Place nylon and steel strings on opposite sides. Deliver the new mix, stems and 3D stage.
+
+A new performance takes transcription, arrangement, samples and mixing. A separated vocal can contain bleed. Stereo recordings alone cannot reveal the original stage depth. The [accompaniment guide](docs/en/remake.md) covers timing and how to check where each sound came from.
+
+## Explore the stage
+
+The player uses Simplified Chinese. The labels below match the controls on screen.
+
+| Action | Controls |
+| --- | --- |
+| Walk and turn | `W A S D` or arrow keys to move, `Q E` to turn, `R` to reset |
+| Change height or placement | `T F` to rise or descend. Drag instruments, headphones or the direction arrow in 俯视图 (overhead view) |
+| Hear one part | Click a part name to solo it, then click again for the full mix. Open 混音 (mixer) for levels |
+| Take a tour | Click 自动漫游 (auto tour). Space pauses or resumes. Drag to take control |
+
+The self-contained page works offline and falls back to the overhead view without WebGL. The Mac player supports motion-capable AirPods. Grant motion access, enable 头部追踪 (head tracking), face the screen and click 重置方位 (recenter).
+
+<details>
+<summary><b>Requirements, command line and tests</b></summary>
+
+Install Bash, [uv](https://docs.astral.sh/uv/) and [FFmpeg with ffprobe](https://ffmpeg.org/download.html). The `chamber` mode also needs curl. The first run may fetch Python 3.12, dependencies and model weights. Run from the repository root, replacing the input paths and choosing fresh output directories.
+
+```bash
+bash skills/rea-song/scripts/make.sh "$HOME/Music/song.wav" "$PWD/out/pop" pop
+bash skills/rea-song/scripts/make.sh "$PWD/mix.wav" "$PWD/out/band" scene \
+  --scene "$PWD/stems/scene.json" --title "Lakeside Live"
+```
+
+On macOS 14 or later with the Swift toolchain, append `--mac` to build a locally signed app.
+
+```bash
+bash tests/smoke.sh
+REA_TEST_MODELS=1 bash tests/smoke.sh
+```
+
+The first test uses generated tones for `scene` and `layers`. The second adds both separation models. Append `--mac` on a Mac to test the build and simulated head motion.
+
+</details>
+
+Audio processing runs locally. Generated pages and apps contain playable audio. Check your permissions before sharing them. The skill ships without songs, sample libraries, model weights or a prebuilt app.
+
+---
+
+<p align="center"><a href="docs/brand/rea-song-1024.png"><img src="skills/rea-song/assets/rea-song.png" width="76" height="76" alt="REA-SONG"></a><br><strong>App icon</strong>　<a href="docs/brand/rea-song-1024.png">PNG 1024</a>　·　<a href="skills/rea-song/scripts/native/AppIcon.icns">macOS ICNS</a>　·　<a href="https://github.com/A1aZ/rea-song/releases/latest/download/rea-song-icons.zip">All icons (ZIP)</a></p>
+
+<p align="center"><a href="skills/rea-song/SKILL.md">Skill definition</a>　·　<a href="skills/rea-song/THIRD_PARTY.md">Third-party notices</a>　·　<a href="tests/smoke.sh">Smoke tests</a>　·　<a href="https://github.com/A1aZ/rea-song/releases">Releases</a></p>

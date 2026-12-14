@@ -1,3 +1,5 @@
+[REA-SONG](https://github.com/A1aZ/rea-song)　/　**简体中文** · [日本語](https://github.com/A1aZ/rea-song/blob/main/docs/ja/scene.md) · [English](https://github.com/A1aZ/rea-song/blob/main/docs/en/scene.md)
+
 # 场景配置与试听
 
 输入 `scene.json` 描述播放所需的音频文件。用和分轨同一版本、同一零点的全混作为命令的第一个参数。输出目录里的同名文件是核对报告，省略了素材路径。把输入配置随工程保留以便重建。
