@@ -158,7 +158,10 @@ def render_page(meta, audio, dest):
                .replace('/*__SCENE_CODE__*/', parts('shaders','wave','scene'))
                .replace('/*__COACH__*/', parts('coach')))
     page = read('stage.html').replace('/*__STYLE__*/',read('stage.css'))
-    page = page.replace('/*__JS__*/', models+'\n;\n'+runtime)
+    # Keep the player notice in the standalone page alongside the Three.js notice.
+    license_text = (HOME/'LICENSE').read_text(encoding='utf-8')
+    notice = '/*! REA-SONG player code only. Embedded audio is licensed separately.\n' + license_text + '*/\n'
+    page = page.replace('/*__JS__*/', notice+models+'\n;\n'+runtime)
     for image in ['mobile', 'lake']:
         page = page.replace('__'+image.upper()+'__', b64(ASSETS/(image+'.webp')))
     page = page.replace('__AUDIO__','\n'.join(audio))

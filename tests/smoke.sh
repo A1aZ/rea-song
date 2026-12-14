@@ -27,6 +27,7 @@ uv run --quiet --no-project --python 3.12 python - "$work" <<'PY'
 import json, os, sys
 from pathlib import Path
 root = Path(sys.argv[1])
+license_text = Path("LICENSE").read_text(encoding="utf-8")
 modes = ["scene", "layers"]
 if os.getenv("REA_TEST_MODELS") == "1":
     modes += ["pop", "chamber"]
@@ -36,6 +37,10 @@ for mode in modes:
     page = (output / "index.html").read_text()
     assert abs(scene["duration"] - 4) < 1 / 44100
     assert len(scene["tracks"]) == (2 if mode == "scene" else 4)
+    assert license_text in page and "Copyright © 2010-2023 three.js authors" in page
+    bundle = output / "REA-SONG.app"
+    if bundle.is_dir():
+        assert (bundle / "Contents/Resources/LICENSE").read_text(encoding="utf-8") == license_text
     assert "window.reaSmoke" in page and "function createAcoustics" in page
     assert all(k not in page for k in ["__SCENE__", "__AUDIO__", "/*__JS__*/", str(root)])
     if mode == "scene":

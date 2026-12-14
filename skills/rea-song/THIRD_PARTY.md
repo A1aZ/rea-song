@@ -1,4 +1,10 @@
-# 第三方组件与来源
+# 授权范围与第三方组件
+
+**简体中文**　REA-SONG 原创代码和文档采用 [MIT 许可证](LICENSE)。分发副本或实质性部分时请保留版权及许可声明。项目名称和 Logo 可用于标识本项目及其生成的播放器，MIT 许可不授予商标权。第三方组件、模型权重、采样、歌曲和录音各自适用原有授权。
+
+**日本語**　REA-SONG 独自のコードと文書には [MIT ライセンス](LICENSE) が適用されます。複製物やその重要な部分を配布する際は、著作権表示と許諾文を残してください。名称とロゴは本プロジェクトや生成したプレーヤーの表示に使えます。MIT ライセンスは商標権を付与しません。第三者のコンポーネント、モデルの重み、サンプル音源、楽曲や録音にはそれぞれの利用条件が適用されます。
+
+**English**　The [MIT License](LICENSE) covers original REA-SONG code and documentation. Keep the copyright and permission notices in copies and substantial portions. The name and logo may identify this project and the players it generates. The MIT grant does not confer trademark rights. Third-party components, model weights, samples, songs and recordings remain subject to their own terms.
 
 ## 随技能分发
 

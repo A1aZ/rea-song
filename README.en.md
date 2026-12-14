@@ -6,7 +6,7 @@
 
 <p align="center">A Codex skill that turns a local recording or stems into a 3D stage you can walk through.<br>Move from the audience to the guitar, then behind the drums. Hear the mix change with every turn.</p>
 
-<p align="center"><a href="https://github.com/A1aZ/rea-song/releases/latest/download/rea-song.zip"><b>Download skill ↗</b></a>　·　<a href="https://github.com/A1aZ/rea-song/releases/tag/v1.0.1">v1.0.1</a>　·　<a href="docs/en/scene.md">Stem setup</a>　·　<a href="docs/en/remake.md">Rebuild a backing track</a></p>
+<p align="center"><a href="https://github.com/A1aZ/rea-song/releases/latest/download/rea-song.zip"><b>Download skill ↗</b></a>　·　<a href="https://github.com/A1aZ/rea-song/releases/tag/v1.0.2">v1.0.2</a>　·　<a href="LICENSE">MIT</a>　·　<a href="docs/en/scene.md">Stem setup</a>　·　<a href="docs/en/remake.md">Rebuild a backing track</a></p>
 
 <p align="center"><a href="docs/stage.png"><img width="100%" alt="Moving from the audience to a nylon-string guitar on the lakeside stage" src="docs/tour.webp"></a><br><sub>Player walkthrough with synthetic test signals. Click for the full-resolution still.</sub></p>
 
@@ -18,7 +18,7 @@
 **1　Install the skill.** Send this to Codex, then restart it.
 
 ```text
-Use $skill-installer to install https://github.com/A1aZ/rea-song/tree/v1.0.1/skills/rea-song
+Use $skill-installer to install https://github.com/A1aZ/rea-song/tree/v1.0.2/skills/rea-song
 ```
 
 For a manual install, extract [rea-song.zip](https://github.com/A1aZ/rea-song/releases/latest/download/rea-song.zip) and place the entire `rea-song` folder in `~/.codex/skills/`. If you set `CODEX_HOME`, use its `skills/` directory.
@@ -80,6 +80,10 @@ The first test uses generated tones for `scene` and `layers`. The second adds bo
 </details>
 
 Audio processing runs locally. Generated pages and apps contain playable audio. Check your permissions before sharing them. The skill ships without songs, sample libraries, model weights or a prebuilt app.
+
+## License
+
+Original REA-SONG code and documentation are licensed under the [MIT License](LICENSE). Trademark rights in the name and logo are separate. Third-party components, model weights, samples and music retain their own terms. See the [licensing notes](skills/rea-song/THIRD_PARTY.md).
 
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: rea-song
+license: MIT
 description: 用 REA-SONG（REASONG）把本地歌曲或分轨做成可漫游的 3D Live 空间音乐厅，生成离线 HTML 和可选的 AirPods 头部追踪 Mac 播放器。用户想走进歌曲、移动听音位置、分轨独奏、模拟现场站位，或保留原唱并按原版重新演奏伴奏、更换真实采样音源时使用。 Use for walkable 3D stages, spatial audio, vocal isolation and sampled accompaniment. 3D ステージの制作やステムの空間配置、歌声を残した伴奏の再制作に使用。
 ---
 

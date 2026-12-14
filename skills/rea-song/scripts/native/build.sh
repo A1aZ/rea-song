@@ -24,6 +24,7 @@ bundle="$stage/REA-SONG.app"
 contents="$bundle/Contents"
 mkdir -p "$contents/MacOS" "$contents/Resources"
 cp "$page" "$contents/Resources/index.html"
+cp "$src/../../LICENSE" "$contents/Resources/LICENSE"
 cp "$src/Info.plist" "$contents/Info.plist"
 if [[ -f "$src/AppIcon.icns" ]]; then
   cp "$src/AppIcon.icns" "$contents/Resources/AppIcon.icns"

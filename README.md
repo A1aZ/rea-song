@@ -6,7 +6,7 @@
 
 <p align="center">用 Codex 把本地歌曲或分轨做成可以自由走动的 3D 舞台。<br>从观众席走到吉他旁边，再绕到鼓手身后，听每个声部怎样变化。</p>
 
-<p align="center"><a href="https://github.com/A1aZ/rea-song/releases/latest/download/rea-song.zip"><b>下载技能包 ↗</b></a>　·　<a href="https://github.com/A1aZ/rea-song/releases/tag/v1.0.1">v1.0.1</a>　·　<a href="skills/rea-song/references/scene.md">分轨配置</a>　·　<a href="skills/rea-song/references/remake.md">器乐重制</a></p>
+<p align="center"><a href="https://github.com/A1aZ/rea-song/releases/latest/download/rea-song.zip"><b>下载技能包 ↗</b></a>　·　<a href="https://github.com/A1aZ/rea-song/releases/tag/v1.0.2">v1.0.2</a>　·　<a href="LICENSE">MIT</a>　·　<a href="skills/rea-song/references/scene.md">分轨配置</a>　·　<a href="skills/rea-song/references/remake.md">器乐重制</a></p>
 
 <p align="center"><a href="docs/stage.png"><img width="100%" alt="在夜晚的湖畔舞台上走近尼龙弦吉他" src="docs/tour.webp"></a><br><sub>播放器漫游演示 · 使用合成测试音 · 点按查看高清截图</sub></p>
 
@@ -18,7 +18,7 @@
 **1　安装技能**　把这行发给 Codex，安装后重启。
 
 ```text
-请用 $skill-installer 安装 https://github.com/A1aZ/rea-song/tree/v1.0.1/skills/rea-song
+请用 $skill-installer 安装 https://github.com/A1aZ/rea-song/tree/v1.0.2/skills/rea-song
 ```
 
 也可以解压 [rea-song.zip](https://github.com/A1aZ/rea-song/releases/latest/download/rea-song.zip)，将整个 `rea-song` 目录放进 `~/.codex/skills/`。自定义了 `CODEX_HOME` 时，使用该目录下的 `skills/`。
@@ -78,6 +78,10 @@ REA_TEST_MODELS=1 bash tests/smoke.sh
 </details>
 
 音频处理在本机完成。网页和 App 内嵌可播放音频，分享前请确认授权范围。技能包不含歌曲、采样库、模型权重或预编译 App。
+
+## 许可范围
+
+REA-SONG 的原创代码和文档采用 [MIT 许可证](LICENSE)。该许可不授予项目名称和标志的商标权。第三方组件、模型权重、采样和音乐各自适用原有授权。详见[授权说明](skills/rea-song/THIRD_PARTY.md)。
 
 ---
 
