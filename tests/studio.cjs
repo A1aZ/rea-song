@@ -70,6 +70,9 @@ async function verify(browser,file){
           if(intersects(rect('hgroup'),rect('nav')))note(lang,'title + nav');
         }
         reaFilm.stage.head(0,0);
+        const mid=s=>(rect(s).left+rect(s).right)/2;
+        if(Math.abs(mid('#play')-mid('footer'))>=1||
+           Math.abs(mid('#back10')+mid('#forward10')-2*mid('#play'))>=1)note(lang,'transport');
         for(const s of ['#direct','#tour']){
           const chip=rect(s),label=rect(s+' span');
           if(label.width&&(label.left<chip.left+3||label.right>chip.right-3||label.top<chip.top||label.bottom>chip.bottom||label.height>chip.height*.7))note(lang,s+' label');

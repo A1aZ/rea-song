@@ -6,7 +6,7 @@
 
 <p align="center">Use Codex to turn a local recording or stems into a 3D stage you can walk through.<br>Walk up to the violins, then behind the drums. Hear the balance, distance and direction change as you turn.</p>
 
-<p align="center"><a href="https://github.com/A1aZ/rea-song/releases/download/v1.3.0/rea-song.zip"><b>Download skill ↗</b></a>　·　<a href="https://github.com/A1aZ/rea-song/releases/tag/v1.3.0">v1.3.0</a>　·　<a href="LICENSE">MIT</a>　·　<a href="docs/en/scene.md">Stem setup</a>　·　<a href="docs/en/remake.md">Rebuild a backing track</a></p>
+<p align="center"><a href="https://github.com/A1aZ/rea-song/releases/download/v1.3.1/rea-song.zip"><b>Download skill ↗</b></a>　·　<a href="https://github.com/A1aZ/rea-song/releases/tag/v1.3.1">v1.3.1</a>　·　<a href="LICENSE">MIT</a>　·　<a href="docs/en/scene.md">Stem setup</a>　·　<a href="docs/en/remake.md">Rebuild a backing track</a></p>
 
 <p align="center"><a href="docs/stage.png"><img width="100%" alt="Studio stage with 17 parts arranged in rows" src="docs/stage.png"></a><br><sub>17-track test scene · Click to enlarge</sub></p>
 
@@ -18,10 +18,10 @@
 **1　Install the skill.** Send this to Codex, then restart it.
 
 ```text
-Use $skill-installer to install https://github.com/A1aZ/rea-song/tree/v1.3.0/skills/rea-song
+Use $skill-installer to install https://github.com/A1aZ/rea-song/tree/v1.3.1/skills/rea-song
 ```
 
-For a manual install, extract [rea-song.zip](https://github.com/A1aZ/rea-song/releases/download/v1.3.0/rea-song.zip) and place the entire `rea-song` folder in `~/.codex/skills/`. If you set `CODEX_HOME`, use its `skills/` directory.
+For a manual install, extract [rea-song.zip](https://github.com/A1aZ/rea-song/releases/download/v1.3.1/rea-song.zip) and place the entire `rea-song` folder in `~/.codex/skills/`. If you set `CODEX_HOME`, use its `skills/` directory.
 
 **2　Attach a recording you have permission to use.** Try this request.
 

@@ -6,7 +6,7 @@
 
 <p align="center">手元の曲やステムから、自由に歩ける 3D ステージを Codex で作れます。<br>客席からバイオリンのそばへ、そしてドラムの後ろへ。向きを変えると、音の方向や距離感、バランスが変わります。</p>
 
-<p align="center"><a href="https://github.com/A1aZ/rea-song/releases/download/v1.3.0/rea-song.zip"><b>スキルをダウンロード ↗</b></a>　·　<a href="https://github.com/A1aZ/rea-song/releases/tag/v1.3.0">v1.3.0</a>　·　<a href="LICENSE">MIT</a>　·　<a href="docs/ja/scene.md">ステムの配置</a>　·　<a href="docs/ja/remake.md">伴奏の再制作</a></p>
+<p align="center"><a href="https://github.com/A1aZ/rea-song/releases/download/v1.3.1/rea-song.zip"><b>スキルをダウンロード ↗</b></a>　·　<a href="https://github.com/A1aZ/rea-song/releases/tag/v1.3.1">v1.3.1</a>　·　<a href="LICENSE">MIT</a>　·　<a href="docs/ja/scene.md">ステムの配置</a>　·　<a href="docs/ja/remake.md">伴奏の再制作</a></p>
 
 <p align="center"><a href="docs/stage.png"><img width="100%" alt="17 パートを楽器ごとに配置した Studio ステージ" src="docs/stage.png"></a><br><sub>17 トラックのテストシーン · クリックで拡大</sub></p>
 
@@ -18,10 +18,10 @@
 **1　スキルをインストールする**　次の一文を Codex に送り、インストール後に Codex を再起動します。
 
 ```text
-$skill-installer を使って https://github.com/A1aZ/rea-song/tree/v1.3.0/skills/rea-song をインストールしてください。
+$skill-installer を使って https://github.com/A1aZ/rea-song/tree/v1.3.1/skills/rea-song をインストールしてください。
 ```
 
-手動で入れる場合は [rea-song.zip](https://github.com/A1aZ/rea-song/releases/download/v1.3.0/rea-song.zip) を展開し、`rea-song` フォルダごと `~/.codex/skills/` に置きます。`CODEX_HOME` を指定している場合は、その中の `skills/` を使います。
+手動で入れる場合は [rea-song.zip](https://github.com/A1aZ/rea-song/releases/download/v1.3.1/rea-song.zip) を展開し、`rea-song` フォルダごと `~/.codex/skills/` に置きます。`CODEX_HOME` を指定している場合は、その中の `skills/` を使います。
 
 **2　使用許諾のある音源を添付する**　たとえば、こんなふうに頼んでみてください。
 

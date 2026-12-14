@@ -29,8 +29,12 @@ hgroup p{margin:1.38vh 0 0;font-size:clamp(15px,min(1.55vw,2.85vh),32px);letter-
 #art{width:100%;height:100%;display:block;touch-action:pan-y;outline:none}
 footer{position:absolute;bottom:max(3.6vh,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(45vw,82vh,850px);min-width:min(450px,90%);height:clamp(91px,14.6vh,158px);display:flex;align-items:center;flex-direction:column;justify-content:center;padding:.52vh 0 1vh;gap:.84vh;z-index:2}
 footer.glass{background:linear-gradient(170deg,#ffffff7a 5%,#dce1f340,#f4f6ff89);box-shadow:0 19px 32px -10px #434e8642,inset 0 -2px 4px #aeb7e12b,inset 0 0 2px 1px #ffffffb5}
-.transport{flex:none;height:48%;gap:clamp(22px,3.1vw,68px)}
-.transport button{height:100%;aspect-ratio:1}
+/* Give WebKit a definite row width and three equal squares. Otherwise the
+   intrinsic SVG sizes can align the entire control cluster to the left. */
+.transport{--size:clamp(38px,6.15vh,68px);flex:none;width:100%;height:var(--size);justify-content:center;gap:clamp(22px,3.1vw,68px)}
+.transport button{flex:0 0 var(--size);width:var(--size);height:var(--size)}
+@media(max-width:790px),(max-aspect-ratio:6/5){.transport{--size:clamp(36px,4.8vh,50px)}}
+@media(max-height:640px){.transport{--size:36px}}
 .skip{color:#313951;min-width:36px;min-height:36px;border-radius:50%}
 .skip:hover{color:#202b53;background:#ccd3f077}
 .skip:active{color:#161e3e;background:#b9c2e488}

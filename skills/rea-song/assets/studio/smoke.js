@@ -16,6 +16,15 @@ window.reaSmoke=async function(){
  const round=x=>+x.toFixed(6);
  try{
    check(report.three&&music.paused&&shownTime===0&&!spatial.ready,'Expected a fresh 3D stage at zero');
+   const center=el=>{const box=el.getBoundingClientRect();return box.left+box.width/2};
+   const middle=center($('play'));
+   report.centerErrorPx=round(Math.abs(middle-center(document.querySelector('footer'))));
+   const symmetry=Math.abs(center($('back10'))+center($('forward10'))-middle*2);
+   check(report.centerErrorPx<1&&symmetry<1,'Transport not centered');
+   const button=$('direct').getBoundingClientRect();
+   const label=$('direct').querySelector('span').getBoundingClientRect();
+   check(!label.width||(label.left>button.left&&label.right<button.right&&
+          label.top>button.top&&label.bottom<button.bottom&&label.height<button.height*.7),'Director label overflows');
    await until(()=>music.readyState>=1,'Stereo metadata timeout');
    await until(()=>Number.isFinite(music.duration),'No finite stereo clock');
    check(Math.abs(music.duration-audioInfo.duration)<.12,'Stereo length '+music.duration+' vs '+audioInfo.duration);

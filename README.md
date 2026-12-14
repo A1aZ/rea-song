@@ -6,7 +6,7 @@
 
 <p align="center">用 Codex 把本地录音或分轨做成可漫游的 3D 舞台。<br>从观众席走近小提琴，绕到鼓后面，听每个声部的方向、远近和音量怎样变化。</p>
 
-<p align="center"><a href="https://github.com/A1aZ/rea-song/releases/download/v1.3.0/rea-song.zip"><b>下载技能包 ↗</b></a>　·　<a href="https://github.com/A1aZ/rea-song/releases/tag/v1.3.0">v1.3.0</a>　·　<a href="LICENSE">MIT</a>　·　<a href="skills/rea-song/references/scene.md">分轨配置</a>　·　<a href="skills/rea-song/references/remake.md">器乐重制</a></p>
+<p align="center"><a href="https://github.com/A1aZ/rea-song/releases/download/v1.3.1/rea-song.zip"><b>下载技能包 ↗</b></a>　·　<a href="https://github.com/A1aZ/rea-song/releases/tag/v1.3.1">v1.3.1</a>　·　<a href="LICENSE">MIT</a>　·　<a href="skills/rea-song/references/scene.md">分轨配置</a>　·　<a href="skills/rea-song/references/remake.md">器乐重制</a></p>
 
 <p align="center"><a href="docs/stage.png"><img width="100%" alt="Studio 浅色舞台，17 个声部按乐器分排" src="docs/stage.png"></a><br><sub>17 轨测试场景 · 点击查看大图</sub></p>
 
@@ -18,10 +18,10 @@
 **1　安装技能**　把这行发给 Codex，安装后重启。
 
 ```text
-请用 $skill-installer 安装 https://github.com/A1aZ/rea-song/tree/v1.3.0/skills/rea-song
+请用 $skill-installer 安装 https://github.com/A1aZ/rea-song/tree/v1.3.1/skills/rea-song
 ```
 
-也可解压 [rea-song.zip](https://github.com/A1aZ/rea-song/releases/download/v1.3.0/rea-song.zip)，将整个 `rea-song` 目录放进 `~/.codex/skills/`。自定义了 `CODEX_HOME` 时，放入它的 `skills/` 目录。
+也可解压 [rea-song.zip](https://github.com/A1aZ/rea-song/releases/download/v1.3.1/rea-song.zip)，将整个 `rea-song` 目录放进 `~/.codex/skills/`。自定义了 `CODEX_HOME` 时，放入它的 `skills/` 目录。
 
 **2　附上有权使用的音频**　试试这样说。
 
