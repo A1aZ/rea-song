@@ -1,0 +1,15 @@
+SynthSOD-Baseline
+J. García-Martínez et al., SynthSOD: Developing an Heterogeneous Dataset
+for Orchestra Music Source Separation (IEEE OJSP, 2025).
+https://github.com/repertorium/SynthSOD-Baseline
+https://github.com/repertorium/SynthSOD-Baseline/releases/tag/pretrained-models
+The upstream repository lists AGPL-3.0 for its software. The release does
+not specify a separate model license. This folder contains no model weights
+or upstream training scripts. The two checkpoints are fetched from the
+official release into ~/.cache/rea-song/chamber for local inference.
+https://github.com/repertorium/SynthSOD-Baseline/blob/main/LICENSE
+
+Asteroid X-UMX (MIT, Copyright (c) 2019 Pariente Manuel)
+https://github.com/asteroid-team/asteroid/blob/fb565a4f8cfbd947ce55e6d4f8cc801c6689b797/asteroid/models/x_umx.py
+x_umx.py adapts the base class for standalone CPU inference.
+The full copyright and license notice is in LICENSE.asteroid.

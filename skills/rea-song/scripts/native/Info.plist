@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleIdentifier</key><string>local.rea-song.player</string>
+    <key>CFBundleExecutable</key><string>REA-SONG</string>
+    <key>CFBundleName</key><string>REA-SONG</string>
+    <key>CFBundleDisplayName</key><string>REA-SONG</string>
+    <key>CFBundleDevelopmentRegion</key><string>zh_CN</string>
+    <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleShortVersionString</key><string>1.0</string>
+    <key>CFBundleVersion</key><string>1</string>
+    <key>LSMinimumSystemVersion</key><string>14.0</string>
+    <key>LSApplicationCategoryType</key><string>public.app-category.music</string>
+    <key>NSPrincipalClass</key><string>NSApplication</string>
+    <key>NSHighResolutionCapable</key><true/>
+    <key>NSMotionUsageDescription</key>
+    <string>启用头部追踪后，REA-SONG 会根据耳机感应到的转头和抬头动作调整乐器方向。动作数据仅在本机实时处理。</string>
+</dict>
+</plist>
