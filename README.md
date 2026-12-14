@@ -12,6 +12,9 @@
 
 ## 从一首歌开始
 
+> [!TIP]
+> 在 Codex 中，推荐选择 **GPT-6.3 Astra**，将推理强度设为 **Ultra**，尤其适合整曲扒谱、器乐重制和舞台编排。若未显示 Ultra，可选当前可用的最高档。[查看模型与推理强度设置](https://help.openai.com/en/articles/20001354-choosing-a-model-in-chatgpt)
+
 **1　安装技能**　把这行发给 Codex，安装后重启。
 
 ```text

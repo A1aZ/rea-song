@@ -12,6 +12,9 @@
 
 ## Make your first stage
 
+> [!TIP]
+> In Codex, we recommend **GPT-6.3 Astra** with the reasoning level set to **Ultra**, especially for transcribing a full song, rebuilding the accompaniment and arranging the stage. If Ultra is unavailable, try the highest level you can select. [Model and reasoning settings](https://help.openai.com/en/articles/20001354-choosing-a-model-in-chatgpt)
+
 **1　Install the skill.** Send this to Codex, then restart it.
 
 ```text
