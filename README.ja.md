@@ -6,7 +6,7 @@
 
 <p align="center">手元の曲やステムから、自由に歩ける 3D ステージを Codex で作れます。<br>客席からギターのそばへ、そしてドラムの後ろへ。位置や向きで音の聞こえ方が変わります。</p>
 
-<p align="center"><a href="https://github.com/A1aZ/rea-song/releases/latest/download/rea-song.zip"><b>スキルをダウンロード ↗</b></a>　·　<a href="https://github.com/A1aZ/rea-song/releases/tag/v1.1.0">v1.1.0</a>　·　<a href="LICENSE">MIT</a>　·　<a href="docs/ja/scene.md">ステムの配置</a>　·　<a href="docs/ja/remake.md">伴奏の再制作</a></p>
+<p align="center"><a href="https://github.com/A1aZ/rea-song/releases/download/v1.2.0/rea-song.zip"><b>スキルをダウンロード ↗</b></a>　·　<a href="https://github.com/A1aZ/rea-song/releases/tag/v1.2.0">v1.2.0</a>　·　<a href="LICENSE">MIT</a>　·　<a href="docs/ja/scene.md">ステムの配置</a>　·　<a href="docs/ja/remake.md">伴奏の再制作</a></p>
 
 <p align="center"><a href="docs/stage.png"><img width="100%" alt="湖畔のステージでナイロン弦ギターに近づく様子" src="docs/tour.webp"></a><br><sub>テスト信号で動かしたプレーヤーのデモ。クリックで高解像度の静止画を表示</sub></p>
 
@@ -18,10 +18,10 @@
 **1　スキルをインストールする**　次の一文を Codex に送り、インストール後に Codex を再起動します。
 
 ```text
-$skill-installer を使って https://github.com/A1aZ/rea-song/tree/v1.1.0/skills/rea-song をインストールしてください。
+$skill-installer を使って https://github.com/A1aZ/rea-song/tree/v1.2.0/skills/rea-song をインストールしてください。
 ```
 
-手動で入れる場合は [rea-song.zip](https://github.com/A1aZ/rea-song/releases/latest/download/rea-song.zip) を展開し、`rea-song` フォルダごと `~/.codex/skills/` に置きます。`CODEX_HOME` を指定している場合は、その中の `skills/` を使います。
+手動で入れる場合は [rea-song.zip](https://github.com/A1aZ/rea-song/releases/download/v1.2.0/rea-song.zip) を展開し、`rea-song` フォルダごと `~/.codex/skills/` に置きます。`CODEX_HOME` を指定している場合は、その中の `skills/` を使います。
 
 **2　音源を添付する**　利用許諾のある音源を選び、どこで聴きたいかを Codex に伝えます。
 
@@ -45,10 +45,18 @@ $skill-installer を使って https://github.com/A1aZ/rea-song/tree/v1.1.0/skill
 
 | 指定できる音源と試聴方法 | モード | ステージ上のパート |
 | --- | --- | --- |
-| 指定したステムとミックス | [`scene`](docs/ja/scene.md) | 2〜6 組の音源。楽器、配置、曲の区間を指定可能 |
+| 指定したステムとミックス | [`scene`](docs/ja/scene.md) | 2〜30 本の独立したステム。楽器、席数、配置、曲の区間を指定可能 |
 | ポップスの完成音源 | `pop` | HTDemucs がボーカル、ドラム、ベース、その他の伴奏を推定 |
 | 弦楽器と木管楽器が中心の録音 | `chamber` | SynthSOD モデルがバイオリン、ビオラ、木管、低弦を推定 |
 | 電子音楽や環境音 | `layers` | 周波数、音の立ち上がり、左右の音量から 4 層に分解。モデルは不要 |
+
+## 二重奏からオーケストラまで
+
+[`scene`](docs/ja/scene.md) は **2〜30 本の独立したステム**に対応しています。第 1 バイオリンと第 2 バイオリンが別々のステムなら、それぞれをソロで聴けます。第 1 バイオリンを 6 席にすると、ステージには 6 挺が並び、音量は 1 本のフェーダーで調整できます。数合わせのためにステムをまとめたり複製したりせず、元のパート分けを生かしてください。
+
+> $rea-song で、このステムをオーケストラの配置にしてください。第 1 バイオリンは 6 席、第 2 バイオリンは 4 席。木管は中央に、金管と打楽器は後列に置いてください。
+
+<p align="center"><a href="docs/orchestra.png"><img width="100%" alt="客席から見た弦楽器、木管楽器、金管楽器、打楽器の配置" src="docs/orchestra.png"></a><br><sub>17 パート、53 席。テスト信号で作成したステージ例。クリックで拡大</sub></p>
 
 ## ステージを歩く
 
@@ -58,10 +66,13 @@ $skill-installer を使って https://github.com/A1aZ/rea-song/tree/v1.1.0/skill
 | --- | --- |
 | 移動と方向転換 | `W A S D` または矢印キーで移動、`Q E` で回転、`R` でリセット |
 | 高さと配置の調整 | `T F` で上下に移動。「俯视图」（俯瞰図）で楽器やヘッドホン、向きを示す矢印をドラッグ |
+| パート名の表示切り替え | 3D 画面で `N` を押すと表示・非表示が切り替わります。非表示でも「混音」（ミキサー）でソロにできます |
 | パートをソロで聴く | パート名をクリックしてソロにし、再度クリックして全体に戻す。「混音」（ミキサー）で音量を調整 |
 | 自動で巡る | 「自动漫游」（自動ツアー）をクリック。スペースキーで一時停止と再開、ドラッグで手動に戻す |
 
 Web 版はオフラインで再生できます。WebGL が使えない場合は俯瞰図に切り替わります。Mac 版ではモーション検出対応の AirPods が使えます。モーションへのアクセスを許可して「头部追踪」（ヘッドトラッキング）を有効にし、画面に向かって「重置方位」（向きのリセット）を押します。
+
+7 トラック以上では、ミキサーが楽器群ごとに分かれます。カメラは客席の後方の高い位置から始まるので、全体を見渡してから自動ツアーを試してみてください。曲が長いほど、またステムが多いほど、デコードに多くのメモリを使います。まずはパソコンでの試聴をおすすめします。
 
 <details>
 <summary><b>動作環境、コマンドライン、テスト</b></summary>
@@ -89,6 +100,12 @@ REA_TEST_MODELS=1 bash tests/smoke.sh
 ```
 
 最初のコマンドはテスト信号を使って `scene` と `layers` を検証します。次のコマンドでは 2 種類の分離モデルもテストします。Mac で末尾に `--mac` を付けるとアプリのビルドと頭の動きのシミュレーションを確認できます。
+
+Python 3 で配置をテストします。次のコマンドは 2、6、7、17、30 トラックのステージもビルドします。Node.js、Playwright と Chromium または Chrome が入っていれば、先頭に `REA_TEST_BROWSER=1` を付けて、オフライン再生、楽器群ごとのソロ操作、狭い画面での表示を確認できます。
+
+```bash
+REA_TEST_PACK=1 python3 tests/test_layout.py
+```
 
 </details>
 

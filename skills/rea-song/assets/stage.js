@@ -8,8 +8,15 @@ const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), tau=2*Math.PI;
 const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 const press=(el,on)=>{if(el.getAttribute('aria-pressed')!==String(on))el.setAttribute('aria-pressed',String(on))};
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-const colors=['255,181,106','183,149,255','101,231,231','255,139,163','115,176,255','223,233,142'];
-const home={x:.5,z:.36+11.8/24}, ear={...home};
+const familyNames={vocals:'人声',strings:'弦乐',woodwinds:'木管',brass:'铜管',percussion:'打击乐',guitars:'吉他',keys:'键盘',rhythm:'节奏组',other:'其他'};
+const familyColors={vocals:'244,160,212',strings:'255,181,109',woodwinds:'101,223,243',brass:'255,212,108',percussion:'195,173,255',guitars:'111,231,190',keys:'144,177,255',rhythm:'255,142,151',other:'182,209,233'};
+const colors=meta.ensemble?tracks.map(t=>familyColors[t.family]||familyColors.other)
+  :['255,181,106','183,149,255','101,231,231','255,139,163','115,176,255','223,233,142'];
+const large=tracks.length>6,orchestral=meta.ensemble&&tracks.filter(t=>['strings','woodwinds','brass'].includes(t.family)).length>=tracks.length*.5;
+const frontEdge=Math.max(...tracks.map(t=>(t.z-.36)*24+t.radius));
+const homeDepth=large?Math.min(13.68,Math.max(12.2,frontEdge+8.55)):11.8;
+const home={x:.5,z:.36+homeDepth/24}, ear={...home};
+document.body.classList.toggle('large',large);
 let turn=0,yaw=0,pitch=0,motion='off',spatial=true,solo=-1,loop=true,volume=.7,lastVolume=.7;
 let pointer=null, toastTimer, dirty=true, fieldW=0,fieldH=0,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.title=meta.title+' · 3D Live · REA-SONG';
@@ -37,7 +44,10 @@ tracks.forEach((t,i)=>{
   el.style.setProperty('--rgb',colors[i]);
   const size=({violin:1.03,viola:.86,clarinet:.93,cello:1.24,keys:.98}[t.icon]||.96)*(tracks.length>4?.83:1);
   el.style.setProperty('--h','calc(var(--s)*'+size+')');
-  if(t.image){
+  if(large){
+    const mark=create('span','orb',String(i+1).padStart(2,'0'));
+    mark.setAttribute('aria-hidden','true');pic.append(mark);
+  } else if(t.image){
     const img=create('img');img.alt='';img.src=t.image;img.draggable=false;pic.append(img);
   } else {
     const orb=create('span','orb');
@@ -46,7 +56,7 @@ tracks.forEach((t,i)=>{
   }
   el.dataset.icon=t.icon;
   cap.append(eq,document.createTextNode(t.name));el.append(pic,cap);
-  el.title='点击独奏 · 拖动改变位置';el.setAttribute('aria-label',t.name+'，点击独奏，拖动改变位置');
+  el.title=t.name+' · 点击独奏 · 拖动改变位置';el.setAttribute('aria-label',t.name+'，点击独奏，拖动改变位置');
   el.addEventListener('click',e=>{if(e.detail===0)toggleSolo(i)});
   stage.append(el);
 });
@@ -90,8 +100,12 @@ async function ready() {
     loading=(async()=>{
       const chunks=by('data').textContent.trim().split('\n');
       const decoded=[];
+      const status=by('decoding');
+      status.hidden=testing||!large;
       // Sequential decoding bounds peak memory on mobile WebKit.
-      for(const chunk of chunks){
+      for(let index=0;index<chunks.length;index++){
+        status.textContent=index===0?'正在载入立体声混音…':'正在载入声部  '+index+' / '+(chunks.length-1)+'  ·  '+meta.channels[index];
+        const chunk=chunks[index];chunks[index]=null;
         const bytes=typeof Uint8Array.fromBase64==='function'?Uint8Array.fromBase64(chunk):null;
         let data=bytes;
         if(!data){
@@ -102,7 +116,7 @@ async function ready() {
       }
       if(decoded.length!==meta.channels.length||decoded.some(b=>Math.abs(b.duration-duration)>.15))throw Error('声部时长不一致');
       buffers=decoded;by('data').remove();
-    })().catch(e=>{loading=null;throw e});
+    })().catch(e=>{loading=null;throw e}).finally(()=>{by('decoding').hidden=true});
   }
   await Promise.all([loading,resumed]);
 }
@@ -212,6 +226,16 @@ window.addEventListener('pagehide',()=>{bridge?.postMessage('stop');pause()});
 by('original').onclick=()=>mode(false);
 by('spatial').onclick=()=>mode(true);
 by('reset').onclick=reset;
+function labels(){
+ const hidden=document.body.classList.toggle('hideNames');
+ const btn=by('showNames');
+ press(btn,!hidden);btn.title=hidden?'显示声部名称 (N)':'隐藏声部名称 (N)';
+ btn.setAttribute('aria-label',btn.title);btn.querySelector('span').textContent=hidden?'显示名称':'隐藏名称';
+ dirty=true;
+}
+by('showNames').onclick=labels;
+window.addEventListener('keydown',e=>{if(walk?.active&&!panel.open&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat&&e.key.toLowerCase()==='n')labels()});
+
 play.onclick=togglePlay;
 by('prev').onclick=()=>jump(time()-10);
 by('next').onclick=()=>jump(time()+10);
@@ -229,6 +253,7 @@ seek.onpointercancel=()=>{seeking=false;progress(true)};
 function openPanel(title){
   $('#panel h2').textContent=title;by('contents').replaceChildren();
   if(!panel.open)panel.showModal();
+  panel.scrollTop=0;
   return by('contents');
 }
 function guide(head=false) {
@@ -237,7 +262,7 @@ function guide(head=false) {
     ['3D 漫游','拖动画面环顾，点击地面行走，点击乐器靠近，点名称独奏。滚轮前后移动，WASD 或方向键行走，Q / E 转身。按 R 回到观众席并重置所有乐器。自动漫游约 48 秒一圈，播放暂停时也会停步。'],
     ['听音高度','按住右侧双箭头升降，也可用 T 升高、F 降低。点高度数字恢复随地形变化。可从上方越过乐器，站在乐器上方时会限制下降。'],['声部律动','名称左边的五根细条跟随这个声部的声音起伏，安静时收成小点。点名称独奏，再点恢复合奏。'],['舞台定位','Live 舞台按观众视角布置。声像参考使用分轨的左右能量和宽度，或制作者标定的声像。两种模式的纵深均为模拟。立体声播放固定混音。'],
     ['俯视图','拖动耳机或点按湖面移动。拖动白色箭头转向。点按乐器独奏，再点恢复合奏。乐器也可以拖动。'],
-    ['快捷键','H 展开或收起操作提示，Esc 收起提示。空格播放或暂停，方向键移动，Q / E 转向，R 重置方位。'],
+    ['快捷键','N 显示或隐藏声部名称，H 展开或收起操作提示，Esc 收起提示。空格播放或暂停，方向键移动，Q / E 转向，R 重置方位。'],
     ['关于这首歌',meta.description]
   ];
   const device=bridge?'戴好并连接 AirPods，面向屏幕开启「头部追踪」，允许访问运动数据。看到「追踪中」后再转头。方向偏移时，面向屏幕点「重置方位」。':'请在 Mac 上使用 REA-SONG.app，连接支持运动检测的 AirPods，面向屏幕打开「头部追踪」并允许访问运动数据。独立网页支持手动转向。';
@@ -248,17 +273,31 @@ function guide(head=false) {
 }
 function mixer(){
   mode(true);
-  const out=openPanel('声部混音');
+  const out=openPanel('声部混音 · '+tracks.length);
+  const families=new Map(),solos=[];
+  const bank=create('div','deskBanks');
+  if(large){
+    for(const [id,name] of Object.entries(familyNames)){
+      const count=tracks.filter(t=>t.family===id).length;
+      if(!count)continue;
+      const section=create('section','family');
+      section.append(create('h3','',name+' · '+count));bank.append(section);families.set(id,section);
+    }
+    if(families.size===1)bank.classList.add('singleFamily');
+    out.append(bank);
+  }
   tracks.forEach((t,i)=>{
     const row=create('div','row'),label=create('label'),slider=create('input'),s=create('button','','独奏');
     label.append(create('span','dot'),document.createTextNode(t.name));row.style.setProperty('--rgb',colors[i]);
-    slider.type='range';slider.min='0';slider.max='1.5';slider.step='.01';slider.value=t.volume;
+    row.dataset.index=String(i);label.dataset.number=String(i+1).padStart(2,'0');
+    label.title=t.name;slider.type='range';slider.min='0';slider.max='1.5';slider.step='.01';slider.value=t.volume;
     slider.id='channel'+i;label.htmlFor=slider.id;
     slider.oninput=()=>{t.volume=+slider.value;slider.style.setProperty('--value',100*t.volume/1.5+'%');place()};
     slider.style.setProperty('--value',100*t.volume/1.5+'%');
     press(s,solo===i);s.setAttribute('aria-label','独奏'+t.name);
-    s.onclick=()=>{toggleSolo(i);out.querySelectorAll('.row button').forEach((el,k)=>press(el,k===solo))};
-    row.append(label,slider,s);out.append(row);
+    solos.push(s);
+    s.onclick=()=>{toggleSolo(i);solos.forEach((el,k)=>press(el,k===solo))};
+    row.append(label,slider,s);(families.get(t.family)||out).append(row);
   });
   const actions=create('div','chips'),clear=create('button','','恢复默认混音'),done=create('button','','完成');
   const vocals=tracks.filter(t=>t.icon==='mic');
@@ -298,8 +337,8 @@ $('.dialogTop button').onclick=()=>panel.close();
 panel.onclick=e=>{if(e.target===panel&&(e.clientX<panel.offsetLeft||e.clientX>panel.offsetLeft+panel.offsetWidth||e.clientY<panel.offsetTop||e.clientY>panel.offsetTop+panel.offsetHeight))panel.close()};
 function constrain(target,x,z){
   const isEar=target===ear;
-  const padX=isEar?Math.max(.035,28/fieldW):Math.max(.055,Math.max(44,target.el.lastChild.offsetWidth/2)/fieldW);
-  const top=isEar?.075:clamp(parseFloat(getComputedStyle(target.el.firstChild).height)/fieldH-.12,.13,.35);
+  const padX=isEar?Math.max(.035,28/fieldW):Math.max(.055,Math.max(large?24:44,target.el.lastChild.offsetWidth/2)/fieldW);
+  const top=isEar||large?.075:clamp(parseFloat(getComputedStyle(target.el.firstChild).height)/fieldH-.12,.13,.35);
   target.x=clamp(x,padX,1-padX);target.z=clamp(z,top,isEar?Math.min(.92,1-31/fieldH):1-56/fieldH);
   place();
 }
@@ -387,7 +426,7 @@ function progress(force=false){
 }
 let seed=914;
 function rand(){seed=seed*16807%2147483647;return seed/2147483647}
-const drops=Array.from({length:240},()=>[rand(),rand(),rand(),rand()]);
+const drops=Array.from({length:Math.max(240,tracks.length*30+52)},()=>[rand(),rand(),rand(),rand()]);
 function oval(x,y,w,h,color,width=1){
   c.beginPath();c.ellipse(x,y,w,h,0,0,tau);c.strokeStyle=color;c.lineWidth=width;c.stroke();
 }
@@ -423,7 +462,7 @@ function paint(ts) {
     const a=t.energy,quiet=(solo>=0&&solo!==i)||!t.volume;
     c.globalAlpha=quiet?.24:1;
     const ratio=(t.icon==='cello'?1.12:1)*(tracks.length>4?.83:1);
-    const rx=(sm?Math.min(47,w*.102):Math.min(117,82*scale))*ratio;
+    const rx=(sm?Math.min(47,w*.102):Math.min(117,82*scale))*ratio*(large?.62:1);
     const ry=rx*(sm?.3:.21);
     haze(x,y-ry*.2,rx*1.62,ry*2,rgb,.27+.19*a);
     haze(x,y,rx*.98,ry*.42,rgb,.39+.29*a);

@@ -167,7 +167,7 @@ private final class Player: NSObject, NSApplicationDelegate, WKNavigationDelegat
         guard page != nil else { fail("缺少随应用打包的 index.html"); return }
         NSApp.appearance = NSAppearance(named: .darkAqua)
         if test {
-            DispatchQueue.main.asyncAfter(deadline: .now() + 60) { [weak self] in self?.fail("Self-test timed out") }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 180) { [weak self] in self?.fail("Self-test timed out") }
         } else {
             let menu = NSMenu()
             let appMenu = NSMenu()

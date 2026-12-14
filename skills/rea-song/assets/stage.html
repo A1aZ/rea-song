@@ -73,7 +73,9 @@
 </section>
 <div class="hint"><svg><use href="#move"/></svg><span id="tip">拖动耳机移动位置，拖动箭头转向</span></div>
 <button id="sections" title="跳至歌曲段落" aria-label="选段"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h9M3 19h9"/><path d="M16 10v10l6-5z" fill="currentColor" stroke="none"/></svg><span>选段</span></button>
+<button id="showNames" title="隐藏声部名称 (N)" aria-label="隐藏声部名称 (N)" aria-pressed="true" type="button" aria-keyshortcuts="N"><svg viewBox="0 0 24 24"><path d="M2 12Q6 5 12 5t10 7q-4 7-10 7T2 12Z"/><circle cx="12" cy="12" r="3.1"/><path class="strike" d="M3 3l18 18"/></svg><span>隐藏名称</span></button>
 <button id="reset" title="恢复初始位置并校准正前方"><svg><use href="#resetIcon"/></svg>重置方位</button>
+<div id="decoding" role="status" hidden></div>
 <footer>
  <div class="timeline"><time id="elapsed">0:00</time><div class="rail"><canvas id="wave"></canvas><input id="seek" type="range" min="0" max="1" step=".01" value="0" aria-label="播放进度"></div><time id="duration"></time></div>
  <div class="bar">

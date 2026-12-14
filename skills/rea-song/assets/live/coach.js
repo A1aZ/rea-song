@@ -45,7 +45,7 @@ function setupCoach(){
   }
  }
  function expand(open){
-  content.hidden=!open;button.setAttribute('aria-expanded',String(open));
+  dirty=true;content.hidden=!open;button.setAttribute('aria-expanded',String(open));
   button.title=(open?'收起':'展开')+'操作提示（H）';box.classList.toggle('folded',!open);
  }
  button.onclick=()=>expand(content.hidden);

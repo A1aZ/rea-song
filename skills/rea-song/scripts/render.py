@@ -8,6 +8,7 @@ from pathlib import Path
 import argparse, base64, json, math, os, shutil, subprocess, tempfile
 import numpy as np
 from scipy import signal, ndimage
+from layout import number, position, prepare
 
 HOME = Path(__file__).resolve().parent.parent
 ASSETS = HOME / "assets"
@@ -64,13 +65,14 @@ def split_mix(x):
     names=['左侧泛音','中部旋律','低频','节奏与高频']
     if np.max(np.abs(x[:,0]-x[:,1]))<1e-5: names[:2]=['泛音','中频']
     return [(dict(name=name,icon='layer'),s) for name,s in zip(names,layers)]
-def encode(x,path):
+def encode(x,path,*,vbr=False):
     channels=1 if x.ndim==1 else 2
     peak=float(np.max(np.abs(x)))
     norm=max(1.,peak/.93)
     data=(x/norm).astype('<f4').tobytes()
+    quality = ['-q:a','1'] if vbr else ['-b:a','160k' if channels==1 else '256k']
     subprocess.run(['ffmpeg','-loglevel','error','-y','-f','f32le','-ar',str(RATE),'-ac',str(channels),
-        '-i','pipe:0','-c:a','libmp3lame','-b:a','160k' if channels==1 else '256k',
+        '-i','pipe:0','-c:a','libmp3lame',*quality,
         '-write_xing','1',str(path)],input=data,check=True)
     return norm
 def b64(path):
@@ -90,48 +92,6 @@ def waveform(x):
     end=len(x)//1200*1200
     y=np.sqrt((x[:end].reshape(1200,-1)**2).mean(1))
     return np.clip(np.round(255*(y/(np.percentile(y,99.5)+1e-10))**.72),0,255).astype(int).tolist()
-ICONS = {'violin', 'viola', 'cello', 'clarinet', 'bass', 'drums', 'keys',
-         'mic', 'trumpet', 'timpani', 'layer', 'nylon', 'acoustic', 'perc'}
-# Audience view, in metres. x runs to the right, z towards the audience, y up.
-RISERS = {
-    'left': (-4.94, 1.04, .21), 'right': (4.9, 1.05, .21),
-    'front': (0, 2.42, .112), 'back': (0, -4.46, 1.41),
-    'rearRight': (4.35, -4.31, 1.10), 'rearLeft': (-4.39, -4.19, 1.08),
-}
-SEATING = {
-    'mic': 'front', 'drums': 'back', 'nylon': 'left', 'acoustic': 'right',
-    'perc': 'rearLeft', 'bass': 'right', 'violin': 'left',
-    'cello': 'right', 'viola': 'rearLeft', 'clarinet': 'rearRight',
-    'trumpet': 'rearRight', 'timpani': 'rearLeft', 'keys': 'left',
-}
-RADII = {'nylon':1.44, 'acoustic':1.44, 'perc':1.38, 'mic': 1.18, 'drums': 2.02, 'bass': 1.51, 'trumpet': 1.87, 'timpani': 1.67}
-
-def number(value, low, high, name):
-    if isinstance(value, bool) or not isinstance(value, (int, float)) or not low <= value <= high:
-        raise ValueError(f'{name} 需要 {low} 到 {high} 之间的数值')
-    return float(value)
-
-def position(tracks):
-    available = list(RISERS)
-    choices = {}
-    for role, slot in SEATING.items():
-        for i, t in enumerate(tracks):
-            if t['icon'] == role and slot in available:
-                choices[i] = slot
-                available.remove(slot)
-    # Fill unassigned places from left to right by measured stereo balance.
-    unassigned = sorted((i for i in range(len(tracks)) if i not in choices),
-                        key=lambda i: tracks[i]['pan'])
-    vacant = [s for s in ('left','right','rearLeft','rearRight','front','back') if s in available]
-    choices.update(zip(unassigned, sorted(vacant[:len(unassigned)], key=lambda s: RISERS[s][0])))
-    for i, t in enumerate(tracks):
-        x, z, h = RISERS[choices[i]]
-        t.setdefault('x', .5 + x / 18)
-        t.setdefault('z', .36 + z / 24)
-        t.setdefault('platform', h)
-        for other in tracks[:i]:
-            if math.hypot(18*(t['x']-other['x']),24*(t['z']-other['z'])) < t['radius']+other['radius']:
-                raise ValueError(f"舞台重叠，请调整 x、z 或 radius：{t['name']} / {other['name']}")
 
 def chapters(items, duration):
     result = []
@@ -153,7 +113,8 @@ def render_page(meta, audio, dest):
         return (ASSETS / name).read_text(encoding='utf-8')
     def parts(*names):
         return '\n;\n'.join(read('live/'+name+'.js') for name in names)
-    models = parts('three.bundle','band','acoustics','drums','orch','extra-models')
+    models = parts('three.bundle','band','acoustics','drums','orch','extra-models',
+                   'ensemble','winds','percussion','desks')
     runtime = (read('stage.js').replace('/*__AUDIO_ENGINE__*/', parts('audio'))
                .replace('/*__SCENE_CODE__*/', parts('shaders','wave','scene'))
                .replace('/*__COACH__*/', parts('coach')))
@@ -177,21 +138,24 @@ def build(args, work):
         raise ValueError('音频无声')
     if args.scene:
         scene = json.loads(args.scene.read_text(encoding='utf-8-sig'))
-        sources = scene['tracks']
+        if not isinstance(scene, dict):
+            raise ValueError('场景配置应为包含 tracks 的 JSON 对象')
+        sources = scene.get('tracks')
     else:
         layers = split_mix(mix)
         sources = [info for info, _ in layers]
         scene['description'] = '按频率、起音和左右声道差异估计的四层声音。相近音色可能重叠，舞台深度为模拟。'
-    if not 2 <= len(sources) <= 6:
-        raise ValueError('支持 2 至 6 组声源')
+    tracks, ensemble = prepare(sources)
+    if args.scene and any(not isinstance(s.get('path'), str) or not s['path'].strip() for s in sources):
+        raise ValueError('每个声部都需要音频文件路径 path')
     meta = dict(title=args.title or args.audio.stem, subtitle=args.subtitle or scene.get('subtitle','3D Live'),
-                duration=n/RATE, wave=waveform(mix), tracks=[], channels=['立体声混音'], extras=[],
+                duration=n/RATE, wave=waveform(mix), ensemble=ensemble, tracks=tracks, channels=['立体声混音'], extras=[],
                 sections=chapters(scene.get('sections', []), n/RATE), prints=[],
                 description=scene.get('description','Live 模拟舞台站位，声像参考估计左右分布。'))
     audio = []
     def pack(s):
         path = work/'audio.mp3'
-        gain = encode(s,path)
+        gain = encode(s,path,vbr=len(tracks)>6)
         audio.append(b64(path))
         meta['prints'].append(fingerprint(s))
         path.unlink()
@@ -208,23 +172,11 @@ def build(args, work):
     for j, info in enumerate(sources):
         s = aligned(info['path']) if args.scene else layers[j][1]
         pan = measure(s)
-        icon = info.get('icon','layer')
-        if icon not in ICONS:
-            raise ValueError(f'未知乐器 {icon}，通用声层请用 layer')
-        name = str(info['name']).strip()
-        if not name:
-            raise ValueError('缺少声部名称')
-        item = dict(name=name, icon=icon, pan=pan,
-                    radius=number(info.get('radius',RADII.get(icon,1.70)),.9,2.1,'radius'),
+        item = tracks[j]
+        icon, name = item['icon'], item['name']
+        item.update(pan=pan,
                     referencePan=number(info.get('referencePan',pan),-1,1,'referencePan'),
                     referenceWidth=number(info.get('referenceWidth',stereo_width(s)),0,1,'referenceWidth'))
-        if ('x' in info) != ('z' in info):
-            raise ValueError('x 和 z 应同时指定')
-        if 'x' in info:
-            item['x'] = number(info['x'],.04,.96,'x')
-            item['z'] = number(info['z'],.1,.9,'z')
-        if 'platform' in info:
-            item['platform'] = number(info['platform'],.08,2,'platform')
         if 'cymbalPans' in info and 'cymbals' not in info:
             raise ValueError('cymbalPans 需要两条独立的镲片文件')
         if 'cymbals' in info:
@@ -246,10 +198,9 @@ def build(args, work):
             del mono, low
         item['correction'] = min(1.24, rms(s)/max(1e-9,rms(s.mean(axis=1))))
         item['gain'] = pack(s)
-        meta['tracks'].append(item)
         meta['channels'].append(name)
         del s
-    position(meta['tracks'])
+    position(tracks, ensemble)
     for j in meta['extras']:
         item = meta['tracks'][j]
         pans = sources[j].get('cymbalPans')

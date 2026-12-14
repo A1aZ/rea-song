@@ -3,5 +3,5 @@ interface:
   icon_large: "./assets/rea-song.png"
   brand_color: "#64B7FA"
   display_name: "REA-SONG · 3D Live 音乐厅"
-  short_description: "默认保留原唱，用实录采样重制全部器乐，生成可漫游的 3D Live 舞台"
-  default_prompt: "请用 $rea-song 按默认的真实音源重制流程保留原唱，用实录采样重新演奏全部器乐，生成可自由走动和升降的 3D Live 舞台。"
+  short_description: "默认保留原唱，用实录采样重制器乐，按编制搭建 2–30 声部的 3D Live 舞台"
+  default_prompt: "请用 $rea-song 保留原唱，用真实乐器采样重制全部器乐，按实际编制细分声部，搭建可漫游的 3D Live 舞台。"

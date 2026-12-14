@@ -6,7 +6,7 @@
 
 <p align="center">A Codex skill that turns a local recording or stems into a 3D stage you can walk through.<br>Move from the audience to the guitar, then behind the drums. Hear the mix change with every turn.</p>
 
-<p align="center"><a href="https://github.com/A1aZ/rea-song/releases/latest/download/rea-song.zip"><b>Download skill ↗</b></a>　·　<a href="https://github.com/A1aZ/rea-song/releases/tag/v1.1.0">v1.1.0</a>　·　<a href="LICENSE">MIT</a>　·　<a href="docs/en/scene.md">Stem setup</a>　·　<a href="docs/en/remake.md">Rebuild a backing track</a></p>
+<p align="center"><a href="https://github.com/A1aZ/rea-song/releases/download/v1.2.0/rea-song.zip"><b>Download skill ↗</b></a>　·　<a href="https://github.com/A1aZ/rea-song/releases/tag/v1.2.0">v1.2.0</a>　·　<a href="LICENSE">MIT</a>　·　<a href="docs/en/scene.md">Stem setup</a>　·　<a href="docs/en/remake.md">Rebuild a backing track</a></p>
 
 <p align="center"><a href="docs/stage.png"><img width="100%" alt="Moving from the audience to a nylon-string guitar on the lakeside stage" src="docs/tour.webp"></a><br><sub>Player walkthrough with synthetic test signals. Click for the full-resolution still.</sub></p>
 
@@ -18,10 +18,10 @@
 **1　Install the skill.** Send this to Codex, then restart it.
 
 ```text
-Use $skill-installer to install https://github.com/A1aZ/rea-song/tree/v1.1.0/skills/rea-song
+Use $skill-installer to install https://github.com/A1aZ/rea-song/tree/v1.2.0/skills/rea-song
 ```
 
-For a manual install, extract [rea-song.zip](https://github.com/A1aZ/rea-song/releases/latest/download/rea-song.zip) and place the entire `rea-song` folder in `~/.codex/skills/`. If you set `CODEX_HOME`, use its `skills/` directory.
+For a manual install, extract [rea-song.zip](https://github.com/A1aZ/rea-song/releases/download/v1.2.0/rea-song.zip) and place the entire `rea-song` folder in `~/.codex/skills/`. If you set `CODEX_HOME`, use its `skills/` directory.
 
 **2　Attach a recording** you have permission to use. Tell Codex where you want to listen from.
 
@@ -45,10 +45,18 @@ Ask explicitly to keep the backing, use specific stems as supplied, separate par
 
 | Optional input or preview | Mode | What you hear |
 | --- | --- | --- |
-| Supplied stems and their stereo mix | [`scene`](docs/en/scene.md) | Two to six sources with custom instruments, positions and song sections |
+| Supplied stems and their stereo mix | [`scene`](docs/en/scene.md) | 2–30 independent stems with custom instruments, seat counts, positions and song sections |
 | A finished pop track | `pop` | HTDemucs estimates vocals, drums, bass and other accompaniment |
 | Strings and woodwinds | `chamber` | A SynthSOD model estimates violin, viola, woodwinds and low strings |
 | Electronic or ambient music | `layers` | Four layers based on frequency, attacks and stereo energy, with no model download |
+
+## From a duet to an orchestra
+
+[`scene`](docs/en/scene.md) supports **2–30 independent stems**. With separate first and second violin stems, you can solo each section. Give the first violins six seats and you’ll see six instruments on stage, all controlled by one fader. Keep the recorded parts separate and avoid merging or duplicating audio just to reach a track count.
+
+> Use $rea-song to arrange these stems as an orchestra. Give the first violins six seats and the second violins four. Put the woodwinds in the middle and the brass and percussion in the back.
+
+<p align="center"><a href="docs/orchestra.png"><img width="100%" alt="Audience view of the strings, woodwinds, brass and percussion arranged in rows" src="docs/orchestra.png"></a><br><sub>17 parts and 53 seats, rendered with test tones. Click for a larger view.</sub></p>
 
 ## Explore the stage
 
@@ -58,10 +66,13 @@ The player uses Simplified Chinese. The labels below match the controls on scree
 | --- | --- |
 | Walk and turn | `W A S D` or arrow keys to move, `Q E` to turn, `R` to reset |
 | Change height or placement | `T F` to rise or descend. Drag instruments, headphones or the direction arrow in 俯视图 (overhead view) |
+| Show or hide part names | Press `N` in 3D. With names hidden, you can still solo tracks in 混音 (mixer) |
 | Hear one part | Click a part name to solo it, then click again for the full mix. Open 混音 (mixer) for levels |
 | Take a tour | Click 自动漫游 (auto tour). Space pauses or resumes. Drag to take control |
 
 The self-contained page works offline and falls back to the overhead view without WebGL. The Mac player supports motion-capable AirPods. Grant motion access, enable 头部追踪 (head tracking), face the screen and click 重置方位 (recenter).
+
+With seven or more stems, the mixer groups tracks by instrument family. The camera starts higher and farther back for a wide view before you take the auto tour. Longer pieces and more stems take more memory to decode. Try them on a desktop first.
 
 <details>
 <summary><b>Requirements, command line and tests</b></summary>
@@ -89,6 +100,12 @@ REA_TEST_MODELS=1 bash tests/smoke.sh
 ```
 
 The first test uses generated tones for `scene` and `layers`. The second adds both separation models. Append `--mac` on a Mac to test the build and simulated head motion.
+
+Run the layout tests with Python 3. This command also builds scenes with 2, 6, 7, 17 and 30 stems. With Node.js, Playwright and Chromium or Chrome installed, prefix it with `REA_TEST_BROWSER=1` to check offline playback, solo controls across mixer groups and narrow screens.
+
+```bash
+REA_TEST_PACK=1 python3 tests/test_layout.py
+```
 
 </details>
 

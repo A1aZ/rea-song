@@ -1,8 +1,9 @@
 /* Concert instruments, in metres. All parts are built in local coordinates and
    baked into indexed meshes by finish to keep the stage inexpensive to draw. */
-function createOrchestra(THREE, kind) {
+function createOrchestra(THREE, kind, singleSeat=false) {
   const T=THREE, V=(x,y,z)=>new T.Vector3(x,y,z), pi=Math.PI;
   const scene=new T.Group(), root=new T.Group(), up=V(0,1,0);
+  const doubleBass=singleSeat&&kind==='contrabass';
   function finish(color,metalness,roughness,env=1.15) {
     return new T.MeshStandardMaterial({color,metalness,roughness,envMapIntensity:env,side:T.DoubleSide});
   }
@@ -22,20 +23,22 @@ function createOrchestra(THREE, kind) {
     const m=new T.Mesh(geo,mat);m.position.set(x,y,z);g.add(m);return m;
   }
   function ball(g,x,y,z,rx,ry,rz,m,n=12){
-    const q=put(g,new T.SphereGeometry(1,n,Math.max(6,Math.round(n*.7))),m,x,y,z);
+    if(singleSeat)n=Math.min(n,8);
+    const q=put(g,new T.SphereGeometry(1,n,singleSeat?4:Math.max(6,Math.round(n*.7))),m,x,y,z);
     q.scale.set(rx,ry,rz);return q;
   }
   function rod(g,a,b,r,m,r2=r,n=12){
     const from=V(...a),to=V(...b),d=to.clone().sub(from);
-    const o=put(g,new T.CylinderGeometry(r2,r,d.length(),n),m);
+    const o=put(g,new T.CylinderGeometry(r2,r,d.length(),singleSeat?Math.min(n,7):n),m);
     o.position.copy(from.lerp(to,.5));o.quaternion.setFromUnitVectors(up,d.normalize());return o;
   }
   function curve(g,p,r,mat,n=16,s=8,closed=false) {
+    if(singleSeat){n=Math.max(5,Math.round(n*.47));s=4;}
     const line=new T.CatmullRomCurve3(p.map(k=>V(...k)),closed,'centripetal');
     return put(g,new T.TubeGeometry(line,n,r,s,closed),mat);
   }
   function ring(g,p,r,w,m,axis='z',n=24) {
-    const o=put(g,new T.TorusGeometry(r,w,8,n),m,...p);
+    const o=put(g,new T.TorusGeometry(r,w,singleSeat?4:8,singleSeat?10:n),m,...p);
     if(axis==='x')o.rotation.y=pi/2;
     if(axis==='y')o.rotation.x=pi/2;
     return o;
@@ -43,7 +46,7 @@ function createOrchestra(THREE, kind) {
   function plate(g,points,z,d,m,bev=.002){
     const s=new T.Shape(points.map(([x,y])=>new T.Vector2(x,y)));
     s.closePath();
-    return put(g,new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:bev>0,bevelSize:bev,
+    return put(g,new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:!singleSeat&&bev>0,bevelSize:bev,
        bevelThickness:bev,bevelSegments:2,curveSegments:10}),m,0,0,z);
   }
   function support(x,z,h,r=.29) {
@@ -76,8 +79,10 @@ function createOrchestra(THREE, kind) {
     hemi.bezierCurveTo(.176,.449,.157,.528,.182,.596);
     hemi.bezierCurveTo(.193,.624,.216,.644,.25,.644);
     hemi.bezierCurveTo(.222,.661,.22,.68,.238,.715);
-    hemi.bezierCurveTo(.344,.922,.144,1.001,0,1.002);
-    const right=hemi.getPoints(8);
+    // The double bass has sloping viol shoulders and geared tuning machines.
+    if(doubleBass)hemi.bezierCurveTo(.253,.802,.078,.94,0,1.002);
+    else hemi.bezierCurveTo(.344,.922,.144,1.001,0,1.002);
+    const right=hemi.getPoints(singleSeat?4:8),steps=singleSeat?4:12;
     const contour=right.concat(right.slice(1,-1).reverse().map(v=>new T.Vector2(-v.x,v.y)));
     function radius(y) {
       for(let j=1;j<right.length;j++){
@@ -88,15 +93,15 @@ function createOrchestra(THREE, kind) {
     }
     function deck(x,y){return .102+.046*(1-Math.pow(x/Math.max(.001,radius(y)),2))*Math.sqrt(Math.max(0,Math.sin(pi*y/1.002)));}
     function pos(i,j,z){
-      const p=contour[i],f=j/12;
+      const p=contour[i],f=j/steps;
       return [p.x*f,p.y,z*deck(p.x*f,p.y)];
     }
     for(const sign of [1,-1]){
       const geo=new T.BufferGeometry(),xyz=[],colors=[],indices=[],count=contour.length;
-      for(let j=0;j<=12;j++) for(let i=0;i<count;i++){
+      for(let j=0;j<=steps;j++) for(let i=0;i<count;i++){
         const [x,y,z]=pos(i,j,sign);
         xyz.push(x,y,z);
-        const c=new T.Color(shade).lerp(new T.Color(0x831909),Math.max(Math.pow(j/12,3),Math.pow(Math.abs(y-.501)/.501,6))*.9);
+        const c=new T.Color(shade).lerp(new T.Color(0x831909),Math.max(Math.pow(j/steps,3),Math.pow(Math.abs(y-.501)/.501,6))*.9);
         const grain=1+.075*Math.sin(360*x+.8*Math.sin(11*y))+.036*Math.cos(190*x);
         colors.push(c.r*grain,c.g*grain,c.b*grain);
         if(j>0){
@@ -112,10 +117,11 @@ function createOrchestra(THREE, kind) {
       for(let j=0;j<count;j++){
         const p=contour[j];
         norm.setXYZ(j,0,(p.y-.501)*.4,sign);
-        for(let k=0;k<=12;k++)if(Math.abs(p.x)<.0001)norm.setXYZ(k*count+j,0,(p.y-.501)*.85,sign);
+        for(let k=0;k<=steps;k++)if(Math.abs(p.x)<.0001)norm.setXYZ(k*count+j,0,(p.y-.501)*.85,sign);
       }
       geo.normalizeNormals();put(g,geo,varnish);
       for(const [f,r,m,z] of [[1,.008,edge,.103],[.97,.003,deep,.107],[.954,.0015,edge,.108]]){
+        if(singleSeat && f<1)continue;
         curve(g,contour.map(p=>[p.x*f,.515+(p.y-.515)*f,z*sign]),r,m,136,6,true);
       }
     }
@@ -140,8 +146,9 @@ function createOrchestra(THREE, kind) {
       curve(g,[[s*.055,.96,.127],[s*.044,1.02,.13],[s*.03,1.51,.115]],.023,edge,8);
       for(let i=0;i<2;i++){
         const y=1.552+i*.087+(s>0?.043:0);
-        rod(g,[s*.028,y,.055],[s*.107,y,.055],.01,ebony,.009);
-        ball(g,s*.112,y,.055,.033,.022,.013,ebony).rotation.x=.54*s;
+        if(doubleBass)rod(g,[s*.036,y,.055],[s*.063,y,.055],.041,brass,.041);
+        rod(g,[s*.028,y,.055],[s*.107,y,.055],.01,doubleBass?brass:ebony,.009);
+        ball(g,s*.112,y,.055,.033,.022,.013,doubleBass?nickel:ebony).rotation.x=.54*s;
         ring(g,[s*.083,y,.055],.012,.002,wire,'x',12);
       }
       const scroll=[];
@@ -185,6 +192,24 @@ function createOrchestra(THREE, kind) {
     const post=support(x,z-.139*scale,bottom+.54*scale,.245*scale);
     const cradle=group(post,0,bottom+.094*scale,0);cradle.scale.setScalar(scale);
     for(const s of [-1,1])curve(cradle,[[0,.165,0],[s*.143,.056,-.012],[s*.185,-.057,.011],[s*.185,-.057,.273],[s*.185,.017,.305]],.014,stand,13);
+  }
+  // Unbatched one-seat template for the instanced orchestra. The full-resolution
+  // chamber trio and mixed brass remain available through the two-argument API.
+  if(singleSeat){
+    const low=kind==='cello'||kind==='contrabass',bottom=low?.14:.30;
+    const shade=doubleBass?0xb74813:low?0xdf6e23:kind==='viola'?0xe65316:0xff8f32;
+    fiddle(0,0,bottom,1,0,0,low,shade);
+    const bow=group(scene,.396,bottom,0);bow.rotation.z=-.038;
+    curve(bow,[[0,.039,.028],[.012,.39,.026],[.006,1.25,.018],[0,1.778,.018]],.0098,deep,20);
+    rod(bow,[0,1.778,.018],[-.039,1.75,.019],.012,wood,.014);
+    rod(bow,[-.039,.136,.032],[-.039,1.75,.019],.0065,pearl,.0061);
+    rod(bow,[0,.043,.032],[0,.224,.033],.019,ebony,.021);
+    rod(bow,[0,.133,.033],[-.039,.133,.032],.018,nickel,.015);
+    // Rubber clip linking the bow's frog to the rear arm of the stand.
+    curve(scene,[[0,bottom+.258,-.139],[.379,bottom+.258,-.151],
+      [.399,bottom+.253,-.10],[.399,bottom+.195,.032]],.014,stand,18);
+    ring(scene,[.402,bottom+.195,.032],.024,.006,rubber,'y');
+    return scene;
   }
   // Turn the brass from a measured radial profile. The inside is an open bore
   // with a progressively darker throat, rather than a solid cone.

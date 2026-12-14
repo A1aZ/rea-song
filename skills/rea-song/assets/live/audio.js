@@ -1,7 +1,11 @@
 const W=18, D=24, baseZ=.36;
 const wx=t=>(t.x-.5)*W,wz=t=>(t.z-baseZ)*D;
-const seatY=z=>1.68+clamp((z-5)/6.8,0,1)*2.42+clamp((1.05-z)/4.1,0,1)*1.2;
-const eyeTilt=z=>-.09-.152*clamp((z-4)/7.8,0,1);
+// The listener and the camera share the same rake and orientation.
+const audienceLift=4.05+clamp((frontEdge-4)*.39,0,.9);
+const seatY=z=>large
+ ?1.68+clamp((z-4.3)/(homeDepth-4.3),0,1)*audienceLift+clamp((2.6-z)/8.6,0,1)*1.84
+ :1.68+clamp((z-5)/6.8,0,1)*2.42+clamp((1.05-z)/4.1,0,1)*1.2;
+const eyeTilt=z=>large?-.09-(.26+(audienceLift-4.05)*.066)*clamp((z-4)/(homeDepth-4),0,1):-.09-.152*clamp((z-4)/7.8,0,1);
 let walk=null,reference=false,look=0;
 const floorAt=t=>t.platform;
 const orient=()=>turn+yaw;
@@ -41,6 +45,8 @@ const deltaYaw=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 // Each track has a stereo pair. Bass instead carries two complementary mono bands.
 // An optional drum pair carries independently recorded cymbals on a single clock.
 const dimensions={
+ violin1:[1.03,.81],violin2:[.95,.84],contrabass:[.7,1.05],flute:[.55,1.05],oboe:[.46,1.05],bassoon:[.48,1.07],
+ horn:[.6,.99],trombone:[.69,1.06],triangle:[.18,1.13],crash:[.54,.93],bassdrum:[.38,.89],snare:[.29,.86],
  violin:[1.53,1.1],viola:[.54,1.1],cello:[.53,.83],clarinet:[.38,1.15],
  keys:[1.1,1],mic:[.32,1.65],drums:[.65,.82],trumpet:[1.26,1.26],
  timpani:[1.11,1.1],layer:[1.05,1.1],
@@ -57,7 +63,9 @@ function xyz(t,i){
    const x=reference?t.cymbalPans[i-2]*6.5+wx(t)-wx(t.home):cx-(hat?.55:1.35);
    return [x,h+(hat?1.24:1.66),z+(hat?.18:-.04)];
  }
- const [width,height]=dimensions[t.icon];
+ const [span,height]=dimensions[t.icon]||dimensions.layer;
+ // Additional visual seats widen a stereo section without duplicating audio.
+ const width=meta.ensemble?Math.min(.8*t.radius,t.seats>1?.32+.195*Math.sqrt(t.seats):Math.min(span,.46)):span;
  return [cx+(i===0?-1:1)*(reference?t.referenceWidth*7:width),h+height,z];
 }
 const distanceGain=d=>1/Math.pow(1+Math.pow(d/4.2,2),.38);

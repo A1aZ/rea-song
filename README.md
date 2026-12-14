@@ -6,7 +6,7 @@
 
 <p align="center">用 Codex 把本地歌曲或分轨做成可以自由走动的 3D 舞台。<br>从观众席走到吉他旁边，再绕到鼓手身后，听每个声部怎样变化。</p>
 
-<p align="center"><a href="https://github.com/A1aZ/rea-song/releases/latest/download/rea-song.zip"><b>下载技能包 ↗</b></a>　·　<a href="https://github.com/A1aZ/rea-song/releases/tag/v1.1.0">v1.1.0</a>　·　<a href="LICENSE">MIT</a>　·　<a href="skills/rea-song/references/scene.md">分轨配置</a>　·　<a href="skills/rea-song/references/remake.md">器乐重制</a></p>
+<p align="center"><a href="https://github.com/A1aZ/rea-song/releases/download/v1.2.0/rea-song.zip"><b>下载技能包 ↗</b></a>　·　<a href="https://github.com/A1aZ/rea-song/releases/tag/v1.2.0">v1.2.0</a>　·　<a href="LICENSE">MIT</a>　·　<a href="skills/rea-song/references/scene.md">分轨配置</a>　·　<a href="skills/rea-song/references/remake.md">器乐重制</a></p>
 
 <p align="center"><a href="docs/stage.png"><img width="100%" alt="在夜晚的湖畔舞台上走近尼龙弦吉他" src="docs/tour.webp"></a><br><sub>播放器漫游演示 · 使用合成测试音 · 点按查看高清截图</sub></p>
 
@@ -18,10 +18,10 @@
 **1　安装技能**　把这行发给 Codex，安装后重启。
 
 ```text
-请用 $skill-installer 安装 https://github.com/A1aZ/rea-song/tree/v1.1.0/skills/rea-song
+请用 $skill-installer 安装 https://github.com/A1aZ/rea-song/tree/v1.2.0/skills/rea-song
 ```
 
-也可以解压 [rea-song.zip](https://github.com/A1aZ/rea-song/releases/latest/download/rea-song.zip)，将整个 `rea-song` 目录放进 `~/.codex/skills/`。自定义了 `CODEX_HOME` 时，使用该目录下的 `skills/`。
+也可以解压 [rea-song.zip](https://github.com/A1aZ/rea-song/releases/download/v1.2.0/rea-song.zip)，将整个 `rea-song` 目录放进 `~/.codex/skills/`。自定义了 `CODEX_HOME` 时，使用该目录下的 `skills/`。
 
 **2　附上音频**　选择有权使用的录音，试着告诉 Codex 你想站在哪儿。
 
@@ -45,10 +45,18 @@
 
 | 指定的素材或试听方式 | 模式 | 舞台上会出现什么 |
 | --- | --- | --- |
-| 已对齐的分轨和全混 | [`scene`](skills/rea-song/references/scene.md) | 2–6 组自定义声源，可指定乐器、位置和段落 |
+| 已对齐的分轨和全混 | [`scene`](skills/rea-song/references/scene.md) | 2–30 条独立分轨，可指定乐器、席数、位置和段落 |
 | 流行歌曲快速试听 | `pop` | HTDemucs 估计的人声、鼓、贝斯与其他伴奏 |
 | 弦乐与木管快速试听 | `chamber` | SynthSOD 模型估计的小提琴、中提琴、木管与低弦 |
 | 电子音乐或环境音分层 | `layers` | 按频率、起音和左右能量分成的四层，无需模型 |
+
+## 从二重奏到管弦乐团
+
+[`scene`](skills/rea-song/references/scene.md) 支持 **2–30 条独立分轨**。第一、第二小提琴各有一轨，就能分开独奏。第一小提琴设为 6 席，台上会出现 6 把琴，混音里仍是一个推子。按实际声部保留分轨，别为了凑数合并或复制音频。
+
+> 用 $rea-song 把这组分轨排成管弦乐团。第一小提琴 6 席，第二小提琴 4 席，木管在中间，铜管和打击乐在后排。
+
+<p align="center"><a href="docs/orchestra.png"><img width="100%" alt="从观众席看弦乐、木管、铜管和打击乐的分排布局" src="docs/orchestra.png"></a><br><sub>17 声部 · 53 席 · 用测试信号生成的舞台预览 · 点击查看大图</sub></p>
 
 ## 舞台操作
 
@@ -56,10 +64,13 @@
 | --- | --- |
 | 行走和转身 | `W A S D` 或方向键移动，`Q E` 转身，`R` 复位 |
 | 升降和改站位 | `T F` 升降。在「俯视图」里拖动乐器、耳机和方向箭头 |
+| 显示或隐藏声部名称 | 3D 视图中按 `N`。名称隐藏时，仍可在「混音」里独奏各轨 |
 | 单独听一个声部 | 点声部名独奏，再点恢复合奏。打开「混音」调整每轨音量 |
 | 让播放器带路 | 点「自动漫游」。空格暂停或继续，拖动画面接管视角 |
 
 网页可离线播放，缺少 WebGL 时切到俯视图。Mac 版支持带运动检测的 AirPods。允许访问运动数据后，打开「头部追踪」，面向屏幕点「重置方位」。
+
+从 7 轨起，「混音」按乐器族分区。相机会从更高、更远的观众席起步，方便先看全景，再开启自动漫游。曲子越长、分轨越多，解码需要的内存越大，建议先在电脑上试听。
 
 <details>
 <summary><b>构建环境、命令行和测试</b></summary>
@@ -87,6 +98,12 @@ REA_TEST_MODELS=1 bash tests/smoke.sh
 ```
 
 第一条使用程序生成的测试信号验证 `scene` 和 `layers`。第二条额外测试两个分离模型。在 Mac 上给测试命令追加 `--mac` 可检查构建和模拟转头。
+
+用 Python 3 运行编制测试。以下命令会实际打包 2、6、7、17 和 30 轨工程。若已安装 Node.js、Playwright 和 Chromium 或 Chrome，可在命令前再加 `REA_TEST_BROWSER=1` 验证离线播放、分组独奏和窄屏布局。
+
+```bash
+REA_TEST_PACK=1 python3 tests/test_layout.py
+```
 
 </details>
 
