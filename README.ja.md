@@ -6,7 +6,7 @@
 
 <p align="center">手元の曲やステムから、自由に歩ける 3D ステージを Codex で作れます。<br>客席からギターのそばへ、そしてドラムの後ろへ。位置や向きで音の聞こえ方が変わります。</p>
 
-<p align="center"><a href="https://github.com/A1aZ/rea-song/releases/latest/download/rea-song.zip"><b>スキルをダウンロード ↗</b></a>　·　<a href="https://github.com/A1aZ/rea-song/releases/tag/v1.0.2">v1.0.2</a>　·　<a href="LICENSE">MIT</a>　·　<a href="docs/ja/scene.md">ステムの配置</a>　·　<a href="docs/ja/remake.md">伴奏の再制作</a></p>
+<p align="center"><a href="https://github.com/A1aZ/rea-song/releases/latest/download/rea-song.zip"><b>スキルをダウンロード ↗</b></a>　·　<a href="https://github.com/A1aZ/rea-song/releases/tag/v1.1.0">v1.1.0</a>　·　<a href="LICENSE">MIT</a>　·　<a href="docs/ja/scene.md">ステムの配置</a>　·　<a href="docs/ja/remake.md">伴奏の再制作</a></p>
 
 <p align="center"><a href="docs/stage.png"><img width="100%" alt="湖畔のステージでナイロン弦ギターに近づく様子" src="docs/tour.webp"></a><br><sub>テスト信号で動かしたプレーヤーのデモ。クリックで高解像度の静止画を表示</sub></p>
 
@@ -18,7 +18,7 @@
 **1　スキルをインストールする**　次の一文を Codex に送り、インストール後に Codex を再起動します。
 
 ```text
-$skill-installer を使って https://github.com/A1aZ/rea-song/tree/v1.0.2/skills/rea-song をインストールしてください。
+$skill-installer を使って https://github.com/A1aZ/rea-song/tree/v1.1.0/skills/rea-song をインストールしてください。
 ```
 
 手動で入れる場合は [rea-song.zip](https://github.com/A1aZ/rea-song/releases/latest/download/rea-song.zip) を展開し、`rea-song` フォルダごと `~/.codex/skills/` に置きます。`CODEX_HOME` を指定している場合は、その中の `skills/` を使います。
@@ -27,22 +27,28 @@ $skill-installer を使って https://github.com/A1aZ/rea-song/tree/v1.0.2/skill
 
 > $rea-song で、この曲をオフラインで聴ける 3D ステージにしてください。ボーカルを中央に、ドラムを奥に置いてください。客席からステージに上がって、ベースだけを聴いてみたいです。
 
+**初期設定では、すべての楽器パートを作り直します。** 「3D ステージにして」と頼むだけで、原曲の歌声、ハモリ、タイミングを残し、原曲のアレンジを耳で聴き取って採譜します。各パートは実際の楽器を録音したサンプルか新録の演奏で再現します。インスト曲には歌声を加えません。
+
 **3　ヘッドホンで聴く**　生成された `index.html` を開き、スペースキーで再生します。床をクリックして歩き、画面をドラッグして向きを変えます。ドラムに背を向けてから、振り返ってみてください。音の方向や距離感、響きが変わります。
 
-## 音源に合わせて選ぶ
+## ステージで鳴らす音
 
-| 手元の音源 | モード | ステージ上のパート |
+[再制作ガイド](docs/ja/remake.md)に沿って採譜、音源選び、ミックスを行い、新しいステレオミックスと同期したステムを [`scene`](docs/ja/scene.md) に渡します。ステムを添付しただけでも、標準の再制作手順が適用されます。分離した歌声には楽器音が残る場合があります。ステージの奥行きはシミュレーションです。
+
+必要なサンプルが見つからない場合は、ほかの実録音源を探し、それでも不足するパートをお知らせします。元の伴奏やシンセの音で代用するのは、利用者が了承した場合に限ります。個別に再現した効果音は制作記録に明記します。
+
+### 原曲や手元のステムをそのまま聴くには
+
+元の伴奏を残したい場合や、指定したステムをそのまま使いたい場合は、その旨を伝えてください。パートの分離、空間オーディオの試聴、既存プレーヤーの調整だけを指定した場合も、その作業に限って進めます。
+
+> $rea-song で、添付したステムをそのまま 3D ステージに配置してください。ステレオ再生には手元のミックスを使ってください。
+
+| 指定できる音源と試聴方法 | モード | ステージ上のパート |
 | --- | --- | --- |
-| 頭出しをそろえたステムとミックス | [`scene`](docs/ja/scene.md) | 2〜6 組の音源。楽器、配置、曲の区間を指定可能 |
+| 指定したステムとミックス | [`scene`](docs/ja/scene.md) | 2〜6 組の音源。楽器、配置、曲の区間を指定可能 |
 | ポップスの完成音源 | `pop` | HTDemucs がボーカル、ドラム、ベース、その他の伴奏を推定 |
 | 弦楽器と木管楽器が中心の録音 | `chamber` | SynthSOD モデルがバイオリン、ビオラ、木管、低弦を推定 |
 | 電子音楽や環境音 | `layers` | 周波数、音の立ち上がり、左右の音量から 4 層に分解。モデルは不要 |
-
-### 歌声を残して伴奏を作り直す
-
-> $rea-song で原曲のボーカルを残し、歌に合わせて生楽器のサンプル音源で伴奏を作り直してください。ナイロン弦とスチール弦のギターを左右に分け、新しいミックス、ステム、3D ステージを出力してください。
-
-伴奏の再制作には、耳コピや編曲、音源の準備、ミックスが必要です。分離した歌声には楽器の音が残ることがあります。ステレオ録音だけでは元のステージの奥行きは特定できません。タイミングや各音の出所を確認する方法は[伴奏の再制作ガイド](docs/ja/remake.md)にまとめました。
 
 ## ステージを歩く
 
@@ -62,10 +68,17 @@ Web 版はオフラインで再生できます。WebGL が使えない場合は�
 
 Bash、[uv](https://docs.astral.sh/uv/)、[FFmpeg と ffprobe](https://ffmpeg.org/download.html) が必要です。`chamber` には curl も必要です。初回に Python 3.12、依存パッケージ、モデルの重みをダウンロードすることがあります。リポジトリのルートで入力パスを書き換え、未作成の出力先を指定して実行します。
 
+新しいミックスとステムを用意してから、ステージを作成します。
+
 ```bash
-bash skills/rea-song/scripts/make.sh "$HOME/Music/song.wav" "$PWD/out/pop" pop
 bash skills/rea-song/scripts/make.sh "$PWD/mix.wav" "$PWD/out/band" scene \
   --scene "$PWD/stems/scene.json" --title "湖畔のライブ"
+```
+
+元の録音を空間オーディオで手早く試聴したい場合は、以下のコマンドでパートを分離します。この処理では楽器の再演は行いません。
+
+```bash
+bash skills/rea-song/scripts/make.sh "$HOME/Music/song.wav" "$PWD/out/pop" pop
 ```
 
 Swift ツールチェーンを備えた macOS 14 以降では、末尾に `--mac` を付けるとローカルでアドホック署名したアプリを作成できます。

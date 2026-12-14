@@ -6,7 +6,7 @@
 
 <p align="center">用 Codex 把本地歌曲或分轨做成可以自由走动的 3D 舞台。<br>从观众席走到吉他旁边，再绕到鼓手身后，听每个声部怎样变化。</p>
 
-<p align="center"><a href="https://github.com/A1aZ/rea-song/releases/latest/download/rea-song.zip"><b>下载技能包 ↗</b></a>　·　<a href="https://github.com/A1aZ/rea-song/releases/tag/v1.0.2">v1.0.2</a>　·　<a href="LICENSE">MIT</a>　·　<a href="skills/rea-song/references/scene.md">分轨配置</a>　·　<a href="skills/rea-song/references/remake.md">器乐重制</a></p>
+<p align="center"><a href="https://github.com/A1aZ/rea-song/releases/latest/download/rea-song.zip"><b>下载技能包 ↗</b></a>　·　<a href="https://github.com/A1aZ/rea-song/releases/tag/v1.1.0">v1.1.0</a>　·　<a href="LICENSE">MIT</a>　·　<a href="skills/rea-song/references/scene.md">分轨配置</a>　·　<a href="skills/rea-song/references/remake.md">器乐重制</a></p>
 
 <p align="center"><a href="docs/stage.png"><img width="100%" alt="在夜晚的湖畔舞台上走近尼龙弦吉他" src="docs/tour.webp"></a><br><sub>播放器漫游演示 · 使用合成测试音 · 点按查看高清截图</sub></p>
 
@@ -18,7 +18,7 @@
 **1　安装技能**　把这行发给 Codex，安装后重启。
 
 ```text
-请用 $skill-installer 安装 https://github.com/A1aZ/rea-song/tree/v1.0.2/skills/rea-song
+请用 $skill-installer 安装 https://github.com/A1aZ/rea-song/tree/v1.1.0/skills/rea-song
 ```
 
 也可以解压 [rea-song.zip](https://github.com/A1aZ/rea-song/releases/latest/download/rea-song.zip)，将整个 `rea-song` 目录放进 `~/.codex/skills/`。自定义了 `CODEX_HOME` 时，使用该目录下的 `skills/`。
@@ -27,22 +27,28 @@
 
 > 用 $rea-song 把这首歌做成离线 3D 舞台。人声放在中间，鼓放在后排。我想从观众席走上台，再单独听贝斯。
 
+**默认用真实音源重制全部器乐。** 只说「做个 3D 舞台」就可以。Codex 会保留原唱、和声和原曲时间轴，按原编配逐声部扒谱，用真实乐器的录音采样重新演奏或采用新录演奏。纯器乐作品不添加人声。
+
 **3　戴上耳机**　打开生成的 `index.html`，按空格播放。点地面走动，拖动画面转身。试着背对鼓组，再转回来。方向、远近和房间反射会随你的位置变化。
 
-## 选择制作方式
+## 舞台上用哪一版声音
 
-| 你手里的素材 | 模式 | 舞台上会出现什么 |
+默认按[真实音源重制指南](skills/rea-song/references/remake.md)准备谱面、采样和混音，再用 [`scene`](skills/rea-song/references/scene.md) 把新全混和同步分轨放上舞台。你附上的分轨可以帮助听辨和对齐。分离出的人声可能带有少量串音，舞台纵深为模拟。
+
+缺少某件乐器的采样时，会先寻找合适的实录音源。仍有缺口会说明情况，未经你同意不会换成合成音色或沿用原伴奏。单独重建的环境声和特殊音效会注明来源。
+
+### 想沿用已有录音时
+
+直接说明「保留原伴奏」「直接用这些分轨」「只提取人声」「快速空间试听」或「只调已有舞台」，就会按指定范围处理。
+
+> 用 $rea-song 直接把这些分轨放上舞台。立体声播放我给的全混，保留原伴奏。
+
+| 指定的素材或试听方式 | 模式 | 舞台上会出现什么 |
 | --- | --- | --- |
-| 已对齐的分轨和全混 | [`scene`](skills/rea-song/references/scene.md) | 2–6 组自定义声源，可以指定乐器、位置和段落 |
-| 一首流行歌曲 | `pop` | HTDemucs 估计的人声、鼓、贝斯与其他伴奏 |
-| 弦乐与木管为主的录音 | `chamber` | SynthSOD 模型估计的小提琴、中提琴、木管与低弦 |
-| 电子音乐或环境音 | `layers` | 按频率、起音和左右能量分成的四层，无需模型 |
-
-### 想保留原唱，换掉伴奏？
-
-> 用 $rea-song 保留原唱，按原曲时间用实录采样重演器乐。把尼龙弦和钢弦吉他分放左右，交付新混音、分轨和 3D 舞台。
-
-完整重制需要听辨、编谱、准备音源和混音。单独分离出的人声可能带有串音，原录音也无法唯一确定每件乐器的前后距离。参阅[器乐重制指南](skills/rea-song/references/remake.md)了解如何核对音源和时间轴。
+| 已对齐的分轨和全混 | [`scene`](skills/rea-song/references/scene.md) | 2–6 组自定义声源，可指定乐器、位置和段落 |
+| 流行歌曲快速试听 | `pop` | HTDemucs 估计的人声、鼓、贝斯与其他伴奏 |
+| 弦乐与木管快速试听 | `chamber` | SynthSOD 模型估计的小提琴、中提琴、木管与低弦 |
+| 电子音乐或环境音分层 | `layers` | 按频率、起音和左右能量分成的四层，无需模型 |
 
 ## 舞台操作
 
@@ -60,10 +66,17 @@
 
 需要 Bash、[uv](https://docs.astral.sh/uv/)、[FFmpeg 与 ffprobe](https://ffmpeg.org/download.html)。`chamber` 还需 curl。首次运行可能下载 Python 3.12、依赖和权重。在仓库根目录运行以下命令，替换输入路径，使用新的输出目录。
 
+新全混和分轨准备好后，用以下命令打包舞台。
+
 ```bash
-bash skills/rea-song/scripts/make.sh "$HOME/Music/song.wav" "$PWD/out/pop" pop
 bash skills/rea-song/scripts/make.sh "$PWD/mix.wav" "$PWD/out/band" scene \
   --scene "$PWD/stems/scene.json" --title "湖畔夜场"
+```
+
+若只想快速试听原录音，用以下命令分离并空间化。它会跳过器乐重制。
+
+```bash
+bash skills/rea-song/scripts/make.sh "$HOME/Music/song.wav" "$PWD/out/pop" pop
 ```
 
 在配有 Swift 工具链的 macOS 14 或更高版本上，可在命令末尾加 `--mac` 构建本机临时签名的 App。

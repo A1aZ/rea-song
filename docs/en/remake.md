@@ -1,20 +1,24 @@
 [REA-SONG](../../README.en.md)　/　[简体中文](../../skills/rea-song/references/remake.md) · [日本語](../ja/remake.md) · **English**
 
-# Rebuild the accompaniment around the original vocal
+# Recreate the arrangement with recorded instruments
 
-Keep the vocal on its original timeline and build a new backing track from a score, recordings or programmed performances. For a close match, follow the original key, form, tempo changes, accents, melodic lines and phrasing. If you are only changing instruments, start from the approved score, MIDI or event list.
+**For a new song, this is the default even if the request is simply “Make a 3D stage.”** Keep the original lead and backing vocals on their timeline. Transcribe every instrument by ear and replay the arrangement using samples recorded from real instruments or fresh performances. Follow the original key, form, tempo changes, accents, melodic lines and phrasing. For an instrumental piece, use the recording as the timing reference and leave out vocals.
 
-For a complete remake, account for every sound in the backing track, including inner voices, fills, transitions, ambience and effects. Trace each to a new recording, a new performance with samples or a new synthesis patch. Use the original mix and separated instruments for listening and analysis only. Exclude any excerpts, vocal-removed audio and reverb from those sources from the new backing.
+Stems can help with transcription. Reuse them directly only when requested. If the user asks to keep the backing, separate stems only, preview the original in spatial audio or edit an existing player, do just that. For a change of instrument sounds, reuse the approved score, MIDI or event list.
+
+Account for every part, including inner voices, fills and transitions. Use the original mix and separated instrumental parts for reference only. Keep excerpts, vocal-removed audio, isolated instruments and their reverb out of the new backing. Track the recording or sample source for each new part. Recreate non-musical effects and ambience separately and document any synthesis used for them.
+
+If a sample is missing, look for another suitable recording. Report any remaining gaps and get the user's approval before reusing the old backing or substituting synthesized instruments. Never describe separated or purely synthesized instruments as performances made from recorded samples.
 
 Document approximate passages, missing details and possible instrumental bleed in the vocal. A finished stereo recording rarely reveals every written note. Describe the accompaniment as fully rebuilt only after checking the entire song and the origin of every part.
 
 ## Lock the timeline
 
-Run the commands below from `skills/rea-song/`. Set `SONG` to the source file, `STEMS` to a new separation directory, and `WORK` to your project folder. Use absolute paths.
+Run the commands below from `skills/rea-song/`. Set `SONG` to the source file, `WORK` to your project folder and `STEMS` to the directory for the finished stems and scene configuration. Use absolute paths. Keep the temporary separation output in a separate directory at `$WORK/analysis`.
 
 1. Decode the recording to stereo at 44.1 kHz. Set `N` to the decoded frame count, including silence at both ends. Convert each event time in seconds to `round(t × 44100)` independently. This avoids accumulating rounding errors from bar to bar.
-2. Use a clean vocal stem if available. Otherwise run `bash scripts/pop/separate.sh "$SONG" "$STEMS"` and use `vocals.wav` from the output. Preserve lead and backing vocals, doubles, breaths and decays. Apply short fades to reduce bleed only in gaps you have confirmed by ear. Keep the singer, pitch, duration and timing intact.
-3. Map the downbeats, tempo, key, chords, drum hits, bass notes, melodic ornaments, call and response, and effects. Check transients, waveforms and spectra against slow playback. Mark a rubato intro by hand before introducing a beat grid. Check alignment with the vocal in verses, choruses, instrumental breaks and the ending. Add verified section starts to `sections` in the scene JSON.
+2. Skip this step for instrumentals. For songs with vocals, use a clean vocal stem if available. Otherwise run `bash scripts/pop/separate.sh "$SONG" "$WORK/analysis"` and take the vocal from `$WORK/analysis/vocals.wav`. Export the aligned vocal to `$STEMS/vocal.wav` after checking it. Preserve lead and backing vocals, doubles, breaths and decays. Apply short fades to reduce bleed only in gaps you have confirmed by ear. Keep the singer, pitch, duration and timing intact.
+3. Map the downbeats, tempo, key, chords, drum hits, bass notes, melodic ornaments, call and response, and effects. Check transients, waveforms and spectra against slow playback. Mark a rubato intro by hand before introducing a beat grid. Check alignment against the original timeline in verses, choruses, instrumental breaks and the ending. Add verified section starts to `sections` in the scene JSON.
 4. Keep each part editable as notation or an event list. If useful, export MIDI with track names and tempo changes. Check every section before extending an automatically detected pattern across the song.
 
 ## Choose recordings and articulations
@@ -23,7 +27,7 @@ Check the project and local sample libraries first. Possible sources include [VS
 
 - **Strings and brass** — Match sustained notes, spiccato and short tongued attacks to each phrase. Shape crescendos with recorded dynamic layers. Rotate samples on repeated notes.
 - **Drums** — Program kick, snare, open and closed hi-hat, crashes and fills separately. Preserve phase relationships across close, overhead and room microphones. For independent cymbal placement, export a drum stem without those cymbals and two separate cymbal stems.
-- **Bass and effects** — Check playable fingerings, root notes, mutes, releases and position shifts. Listen for low-end buildup against the kick. Record or synthesize effects separately and save the settings.
+- **Bass and effects** — Check playable fingerings, root notes, mutes, releases and position shifts. Listen for low-end buildup against the kick. Save the settings for any separately recreated sound effects.
 
 Credit programmed parts as performances made with recorded samples. Reserve “live recording” for a performance recorded by musicians.
 
@@ -47,7 +51,7 @@ A DAW, SFZ player or dedicated sampler works well. For a small arrangement, [per
 ```
 
 ```bash
-uv run --quiet --no-project --python 3.12 --script scripts/perform.py "$WORK/strings.json" "$WORK/strings.wav"
+uv run --quiet --no-project --python 3.12 --script scripts/perform.py "$WORK/strings.json" "$STEMS/strings.wav"
 ```
 
 | Field | Meaning |
@@ -61,20 +65,22 @@ Output is a 44.1 kHz stereo floating-point WAV. Check the report for overall att
 
 ## Verify the mix and deliver the project
 
-**Make a check mix.** Sum the new instrumental stems to make the backing, then add the original vocals. Print level changes, automation and effects returns into the stems. Keep a unity-gain sum for verification and master a separate copy. Check sample and true peaks, loudness, mono compatibility, vocal clarity and decays. Set `MIX` to the file you want to measure.
+**Make a check mix.** Sum the new instrument and effect stems to make the backing, then add the original vocals if present. Print level changes, automation and effects returns into the stems. Keep a unity-gain sum for verification and master a separate copy. Check sample and true peaks, loudness, mono compatibility, vocal clarity and decays. Set `MIX` to the file you want to measure.
 
 ```bash
 ffmpeg -hide_banner -nostats -i "$MIX" -af ebur128=peak=true -f null -
 ```
 
-**Rebuild the backing in isolation.** Work offline with the score, sample files, synthesis scripts and mix settings. Disconnect the original recording, separated instruments and vocals. Compare the resulting PCM with the first render or inspect the difference signal. Keep dependency versions and random seeds for repeatable renders.
+**Rebuild the backing in isolation.** Work offline with the score, samples, new recordings, effect scripts and mix settings. Disconnect the original recording, separated instruments and vocals. Compare the resulting PCM with the first render or inspect the difference signal. Keep dependency versions and random seeds for repeatable renders.
 
-**Check both sums.** List every instrumental and effects stem after `--stem` and all vocal files after `--vocal`. Set `N` to the exact decoded frame count.
+**Check the stem sums.** For an instrumental piece, compare the sum of the instrument and effect stems directly with the full check mix. Skip the command below and leave out any placeholder vocal.
+
+The following example is for songs with vocals. List every instrumental and effects stem after `--stem` and all vocal files after `--vocal`. Set `N` to the exact decoded frame count.
 
 ```bash
 uv run --quiet --no-project --python 3.12 --script scripts/check_mix.py \
   --mix "$WORK/full.wav" --instrumental "$WORK/backing.wav" \
-  --vocal "$WORK/vocal.wav" --stem "$WORK/strings.wav" "$WORK/bass.wav" "$WORK/drums.wav" \
+  --vocal "$STEMS/vocal.wav" --stem "$STEMS/strings.wav" "$STEMS/bass.wav" "$STEMS/drums.wav" \
   --rate 44100 --frames "$N"
 ```
 
@@ -87,4 +93,4 @@ uv run --quiet --no-project --python 3.12 --script scripts/compare.py \
   "$OLD_BACKING" "$NEW_BACKING" --at "$A" "$B" --length 5 --out "$WORK/comparison.wav"
 ```
 
-**Deliver** the full mix, instrumental, aligned stems, editable score or MIDI, rebuildable project and source notes. Keep 24-bit WAV exports and optionally include a smaller listening copy. Follow the [stage guide](scene.md) to package the new files and identify the mix used by **立体声** (stereo). If you include a video, explain that it follows a fixed path. Open the player to move freely.
+**Deliver** the full mix, aligned stems, editable score or MIDI, rebuildable project and source notes. Include a separate backing track for songs with vocals. Keep 24-bit WAV exports and optionally include a smaller listening copy. Follow the [stage guide](scene.md) to pass the new stereo mix and synchronized stems to `scene` and identify the mix used by **立体声** (stereo). If you include a video, explain that it follows a fixed path. Open the player to move freely.

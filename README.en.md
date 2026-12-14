@@ -6,7 +6,7 @@
 
 <p align="center">A Codex skill that turns a local recording or stems into a 3D stage you can walk through.<br>Move from the audience to the guitar, then behind the drums. Hear the mix change with every turn.</p>
 
-<p align="center"><a href="https://github.com/A1aZ/rea-song/releases/latest/download/rea-song.zip"><b>Download skill ↗</b></a>　·　<a href="https://github.com/A1aZ/rea-song/releases/tag/v1.0.2">v1.0.2</a>　·　<a href="LICENSE">MIT</a>　·　<a href="docs/en/scene.md">Stem setup</a>　·　<a href="docs/en/remake.md">Rebuild a backing track</a></p>
+<p align="center"><a href="https://github.com/A1aZ/rea-song/releases/latest/download/rea-song.zip"><b>Download skill ↗</b></a>　·　<a href="https://github.com/A1aZ/rea-song/releases/tag/v1.1.0">v1.1.0</a>　·　<a href="LICENSE">MIT</a>　·　<a href="docs/en/scene.md">Stem setup</a>　·　<a href="docs/en/remake.md">Rebuild a backing track</a></p>
 
 <p align="center"><a href="docs/stage.png"><img width="100%" alt="Moving from the audience to a nylon-string guitar on the lakeside stage" src="docs/tour.webp"></a><br><sub>Player walkthrough with synthetic test signals. Click for the full-resolution still.</sub></p>
 
@@ -18,7 +18,7 @@
 **1　Install the skill.** Send this to Codex, then restart it.
 
 ```text
-Use $skill-installer to install https://github.com/A1aZ/rea-song/tree/v1.0.2/skills/rea-song
+Use $skill-installer to install https://github.com/A1aZ/rea-song/tree/v1.1.0/skills/rea-song
 ```
 
 For a manual install, extract [rea-song.zip](https://github.com/A1aZ/rea-song/releases/latest/download/rea-song.zip) and place the entire `rea-song` folder in `~/.codex/skills/`. If you set `CODEX_HOME`, use its `skills/` directory.
@@ -27,22 +27,28 @@ For a manual install, extract [rea-song.zip](https://github.com/A1aZ/rea-song/re
 
 > Use $rea-song to build an offline 3D stage from this track. Put the singer in the center and the drums at the back. I want to walk up from the audience and solo the bass.
 
+**By default, REA-SONG rebuilds every instrumental part.** Just ask for a 3D stage. Codex keeps the original lead vocal, harmonies and timing, transcribes the arrangement by ear and recreates each part using samples of real instruments or fresh recordings. Instrumental tracks stay instrumental.
+
 **3　Put on headphones.** Open the generated `index.html` and press Space. Click the floor to walk and drag to turn. Try facing away from the drums, then turn back. Direction, distance and room reflections change as you move.
 
-## Choose a workflow
+## What goes on stage
 
-| Source | Mode | What you hear |
+The [remake guide](docs/en/remake.md) covers transcription, sample selection and mixing. The new stereo mix and synchronized stems go into [`scene`](docs/en/scene.md). This workflow also applies when you attach stems. A separated vocal may contain bleed, and stage depth is simulated.
+
+If a sample is missing, Codex looks for another suitable recording and reports any remaining gaps. Reusing the old backing or substituting synthesized instruments requires your approval. The project notes identify any separately recreated sound effects.
+
+### Other ways to listen
+
+Ask explicitly to keep the backing, use specific stems as supplied, separate parts only, make a quick spatial preview or edit an existing player. Codex then limits the work to your request.
+
+> Use $rea-song to put these stems on a 3D stage exactly as supplied. Keep my mix for stereo playback.
+
+| Optional input or preview | Mode | What you hear |
 | --- | --- | --- |
-| Aligned stems and a stereo mix | [`scene`](docs/en/scene.md) | Two to six sources with custom instruments, positions and song sections |
+| Supplied stems and their stereo mix | [`scene`](docs/en/scene.md) | Two to six sources with custom instruments, positions and song sections |
 | A finished pop track | `pop` | HTDemucs estimates vocals, drums, bass and other accompaniment |
 | Strings and woodwinds | `chamber` | A SynthSOD model estimates violin, viola, woodwinds and low strings |
 | Electronic or ambient music | `layers` | Four layers based on frequency, attacks and stereo energy, with no model download |
-
-### Keep the vocal and rebuild the band
-
-> Use $rea-song to keep the original vocal and play the accompaniment with sampled instruments on the same timeline. Place nylon and steel strings on opposite sides. Deliver the new mix, stems and 3D stage.
-
-A new performance takes transcription, arrangement, samples and mixing. A separated vocal can contain bleed. Stereo recordings alone cannot reveal the original stage depth. The [accompaniment guide](docs/en/remake.md) covers timing and how to check where each sound came from.
 
 ## Explore the stage
 
@@ -62,10 +68,17 @@ The self-contained page works offline and falls back to the overhead view withou
 
 Install Bash, [uv](https://docs.astral.sh/uv/) and [FFmpeg with ffprobe](https://ffmpeg.org/download.html). The `chamber` mode also needs curl. The first run may fetch Python 3.12, dependencies and model weights. Run from the repository root, replacing the input paths and choosing fresh output directories.
 
+Once the new mix and stems are ready, package them as a stage.
+
 ```bash
-bash skills/rea-song/scripts/make.sh "$HOME/Music/song.wav" "$PWD/out/pop" pop
 bash skills/rea-song/scripts/make.sh "$PWD/mix.wav" "$PWD/out/band" scene \
   --scene "$PWD/stems/scene.json" --title "Lakeside Live"
+```
+
+For an optional spatial preview of the original recording, run this command. It estimates parts without re-recording them.
+
+```bash
+bash skills/rea-song/scripts/make.sh "$HOME/Music/song.wav" "$PWD/out/pop" pop
 ```
 
 On macOS 14 or later with the Swift toolchain, append `--mac` to build a locally signed app.
