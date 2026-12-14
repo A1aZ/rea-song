@@ -1,12 +1,12 @@
 <p align="center"><a href="README.md">简体中文</a>　·　<a href="README.ja.md">日本語</a>　·　<b>English</b></p>
 
-<p align="center"><a href="docs/brand/rea-song-1024.png"><img src="docs/brand/hero.png" width="100%" alt="REA-SONG · Spatial audio for Codex"></a></p>
+<p align="center"><img src="docs/brand/hero.png" width="100%" alt="REA-SONG · Spatial audio for Codex"></p>
 
 <h1 align="center">Step inside a song</h1>
 
 <p align="center">A Codex skill that turns a local recording or stems into a 3D stage you can walk through.<br>Move from the audience to the guitar, then behind the drums. Hear the mix change with every turn.</p>
 
-<p align="center"><a href="https://github.com/A1aZ/rea-song/releases/latest/download/rea-song.zip"><b>Download skill ↗</b></a>　·　<a href="https://github.com/A1aZ/rea-song/releases/tag/v1.0.1">v1.0.1</a>　·　<a href="docs/en/scene.md">Stem setup</a>　·　<a href="docs/en/remake.md">Rebuild a backing track</a>　·　<a href="https://github.com/A1aZ/rea-song/releases/latest/download/rea-song-icons.zip">Icon pack</a></p>
+<p align="center"><a href="https://github.com/A1aZ/rea-song/releases/latest/download/rea-song.zip"><b>Download skill ↗</b></a>　·　<a href="https://github.com/A1aZ/rea-song/releases/tag/v1.0.1">v1.0.1</a>　·　<a href="docs/en/scene.md">Stem setup</a>　·　<a href="docs/en/remake.md">Rebuild a backing track</a></p>
 
 <p align="center"><a href="docs/stage.png"><img width="100%" alt="Moving from the audience to a nylon-string guitar on the lakeside stage" src="docs/tour.webp"></a><br><sub>Player walkthrough with synthetic test signals. Click for the full-resolution still.</sub></p>
 
@@ -79,7 +79,5 @@ The first test uses generated tones for `scene` and `layers`. The second adds bo
 Audio processing runs locally. Generated pages and apps contain playable audio. Check your permissions before sharing them. The skill ships without songs, sample libraries, model weights or a prebuilt app.
 
 ---
-
-<p align="center"><a href="docs/brand/rea-song-1024.png"><img src="skills/rea-song/assets/rea-song.png" width="76" height="76" alt="REA-SONG"></a><br><strong>App icon</strong>　<a href="docs/brand/rea-song-1024.png">PNG 1024</a>　·　<a href="skills/rea-song/scripts/native/AppIcon.icns">macOS ICNS</a>　·　<a href="https://github.com/A1aZ/rea-song/releases/latest/download/rea-song-icons.zip">All icons (ZIP)</a></p>
 
 <p align="center"><a href="skills/rea-song/SKILL.md">Skill definition</a>　·　<a href="skills/rea-song/THIRD_PARTY.md">Third-party notices</a>　·　<a href="tests/smoke.sh">Smoke tests</a>　·　<a href="https://github.com/A1aZ/rea-song/releases">Releases</a></p>

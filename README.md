@@ -1,12 +1,12 @@
 <p align="center"><b>简体中文</b>　·　<a href="README.ja.md">日本語</a>　·　<a href="README.en.md">English</a></p>
 
-<p align="center"><a href="docs/brand/rea-song-1024.png"><img src="docs/brand/hero.png" width="100%" alt="REA-SONG · Spatial audio for Codex"></a></p>
+<p align="center"><img src="docs/brand/hero.png" width="100%" alt="REA-SONG · Spatial audio for Codex"></p>
 
 <h1 align="center">戴上耳机，走进一首歌</h1>
 
 <p align="center">用 Codex 把本地歌曲或分轨做成可以自由走动的 3D 舞台。<br>从观众席走到吉他旁边，再绕到鼓手身后，听每个声部怎样变化。</p>
 
-<p align="center"><a href="https://github.com/A1aZ/rea-song/releases/latest/download/rea-song.zip"><b>下载技能包 ↗</b></a>　·　<a href="https://github.com/A1aZ/rea-song/releases/tag/v1.0.1">v1.0.1</a>　·　<a href="skills/rea-song/references/scene.md">分轨配置</a>　·　<a href="skills/rea-song/references/remake.md">器乐重制</a>　·　<a href="https://github.com/A1aZ/rea-song/releases/latest/download/rea-song-icons.zip">图标包</a></p>
+<p align="center"><a href="https://github.com/A1aZ/rea-song/releases/latest/download/rea-song.zip"><b>下载技能包 ↗</b></a>　·　<a href="https://github.com/A1aZ/rea-song/releases/tag/v1.0.1">v1.0.1</a>　·　<a href="skills/rea-song/references/scene.md">分轨配置</a>　·　<a href="skills/rea-song/references/remake.md">器乐重制</a></p>
 
 <p align="center"><a href="docs/stage.png"><img width="100%" alt="在夜晚的湖畔舞台上走近尼龙弦吉他" src="docs/tour.webp"></a><br><sub>播放器漫游演示 · 使用合成测试音 · 点按查看高清截图</sub></p>
 
@@ -77,7 +77,5 @@ REA_TEST_MODELS=1 bash tests/smoke.sh
 音频处理在本机完成。网页和 App 内嵌可播放音频，分享前请确认授权范围。技能包不含歌曲、采样库、模型权重或预编译 App。
 
 ---
-
-<p align="center"><a href="docs/brand/rea-song-1024.png"><img src="skills/rea-song/assets/rea-song.png" width="76" height="76" alt="REA-SONG"></a><br><strong>应用图标</strong>　<a href="docs/brand/rea-song-1024.png">PNG 1024</a>　·　<a href="skills/rea-song/scripts/native/AppIcon.icns">macOS ICNS</a>　·　<a href="https://github.com/A1aZ/rea-song/releases/latest/download/rea-song-icons.zip">全套图标 ZIP</a></p>
 
 <p align="center"><a href="skills/rea-song/SKILL.md">技能定义</a>　·　<a href="skills/rea-song/THIRD_PARTY.md">第三方组件</a>　·　<a href="tests/smoke.sh">本地测试</a>　·　<a href="https://github.com/A1aZ/rea-song/releases">版本历史</a></p>

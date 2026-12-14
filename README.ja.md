@@ -1,12 +1,12 @@
 <p align="center"><a href="README.md">简体中文</a>　·　<b>日本語</b>　·　<a href="README.en.md">English</a></p>
 
-<p align="center"><a href="docs/brand/rea-song-1024.png"><img src="docs/brand/hero.png" width="100%" alt="REA-SONG · Spatial audio for Codex"></a></p>
+<p align="center"><img src="docs/brand/hero.png" width="100%" alt="REA-SONG · Spatial audio for Codex"></p>
 
 <h1 align="center">ヘッドホンで、曲の中を歩こう</h1>
 
 <p align="center">手元の曲やステムから、自由に歩ける 3D ステージを Codex で作れます。<br>客席からギターのそばへ、そしてドラムの後ろへ。位置や向きで音の聞こえ方が変わります。</p>
 
-<p align="center"><a href="https://github.com/A1aZ/rea-song/releases/latest/download/rea-song.zip"><b>スキルをダウンロード ↗</b></a>　·　<a href="https://github.com/A1aZ/rea-song/releases/tag/v1.0.1">v1.0.1</a>　·　<a href="docs/ja/scene.md">ステムの配置</a>　·　<a href="docs/ja/remake.md">伴奏の再制作</a>　·　<a href="https://github.com/A1aZ/rea-song/releases/latest/download/rea-song-icons.zip">アイコン集</a></p>
+<p align="center"><a href="https://github.com/A1aZ/rea-song/releases/latest/download/rea-song.zip"><b>スキルをダウンロード ↗</b></a>　·　<a href="https://github.com/A1aZ/rea-song/releases/tag/v1.0.1">v1.0.1</a>　·　<a href="docs/ja/scene.md">ステムの配置</a>　·　<a href="docs/ja/remake.md">伴奏の再制作</a></p>
 
 <p align="center"><a href="docs/stage.png"><img width="100%" alt="湖畔のステージでナイロン弦ギターに近づく様子" src="docs/tour.webp"></a><br><sub>テスト信号で動かしたプレーヤーのデモ。クリックで高解像度の静止画を表示</sub></p>
 
@@ -79,7 +79,5 @@ REA_TEST_MODELS=1 bash tests/smoke.sh
 音声はローカルで処理します。出力ページとアプリには再生可能な音声が含まれるため、共有前に利用許諾の範囲を確認してください。楽曲、サンプル音源集、モデルの重み、ビルド済みアプリはスキルに同梱していません。
 
 ---
-
-<p align="center"><a href="docs/brand/rea-song-1024.png"><img src="skills/rea-song/assets/rea-song.png" width="76" height="76" alt="REA-SONG"></a><br><strong>アプリアイコン</strong>　<a href="docs/brand/rea-song-1024.png">PNG 1024</a>　·　<a href="skills/rea-song/scripts/native/AppIcon.icns">macOS ICNS</a>　·　<a href="https://github.com/A1aZ/rea-song/releases/latest/download/rea-song-icons.zip">一括ダウンロード</a></p>
 
 <p align="center"><a href="skills/rea-song/SKILL.md">スキル定義</a>　·　<a href="skills/rea-song/THIRD_PARTY.md">サードパーティ製品</a>　·　<a href="tests/smoke.sh">テスト</a>　·　<a href="https://github.com/A1aZ/rea-song/releases">リリース履歴</a></p>
